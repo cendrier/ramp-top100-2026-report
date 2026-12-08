@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ramp Rate Top 100 (2026) · 蓝青冷灰咨询风投资全景报告</title>
+  <meta name="description" content="基于 Ramp Rate Top 100 (2026) 真实企业消费流向的投研扩展版交互报告：覆盖全榜100家企业、15家公开标的财报/RPO/分季股价、Gap诊断与多空观点。">
+  <meta property="og:title" content="Ramp Rate Top 100 (2026) · 蓝青冷灰咨询风投资全景报告">
+  <meta property="og:description" content="仿 Ramp 9 页演示 PDF 分页重构，收录全部 100 家企业与 15 家公开标的 6 维投研档案。">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --taste-ground: #ffffff;
+      --taste-surface: #edf2f9;
+      --taste-surface-alt: #dee5ef;
+      --taste-ink: #1a2332;
+      --taste-body: #333333;
+      --taste-ink-soft: #666666;
+      --taste-footnote: #808080;
+      --taste-line: #cccccc;
+      --taste-primary: #315bb1;
+      --taste-header-blue: #4e81b8;
+      --taste-bright-blue: #3c8cff;
+      --taste-mid-blue: #89bcfd;
+      --taste-pale-blue: #d7e7fe;
+      --taste-teal: #47adc6;
+      --taste-soft-teal: #92ced8;
+      --taste-ice-cyan: #d6f5f7;
+      --taste-pos: #00b050;
+      --taste-neg: #c00000;
+      --taste-warn: #e36c09;
+      --taste-sans: "PingFang SC", "DengXian", "Microsoft YaHei", Arial, sans-serif;
+      --taste-serif: Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 20px 36px;
+      background: var(--taste-ground);
+      color: var(--taste-body);
+      font: 400 13px/1.55 var(--taste-sans);
+    }
+    .page-wrap { max-width: 1240px; margin: 0 auto; }
+
+    /* Header & Action Title */
+    .exec-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--taste-line);
+      margin-bottom: 16px;
+    }
+    .title-bar { border-left: 5px solid var(--taste-primary); padding-left: 14px; }
+    .eyebrow {
+      font: 700 11px/1.2 Arial, var(--taste-sans);
+      color: var(--taste-primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 4px 0 4px;
+      font: 600 22px/1.3 var(--taste-sans);
+      color: var(--taste-ink);
+    }
+    .sub-conclusion {
+      font: 400 13px/1.5 var(--taste-sans);
+      color: var(--taste-ink-soft);
+    }
+    .bench-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .bench-chip {
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-radius: 2px;
+      padding: 5px 10px;
+      font: 400 12px/1.3 Arial, var(--taste-sans);
+      font-variant-numeric: tabular-nums;
+      color: var(--taste-ink);
+    }
+
+    /* Four-up KPI tiles */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-tile {
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-top: 3px solid var(--taste-primary);
+      border-radius: 2px;
+      padding: 12px 14px;
+    }
+    .kpi-tile.teal { border-top-color: var(--taste-teal); }
+    .kpi-num {
+      font: 700 24px/1.15 var(--taste-serif);
+      color: var(--taste-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-num.pos { color: var(--taste-pos); }
+    .kpi-num.neg { color: var(--taste-neg); }
+    .kpi-lbl { margin-top: 5px; font: 600 12px/1.3 var(--taste-sans); color: var(--taste-ink); }
+    .kpi-note { margin-top: 3px; font: 400 11px/1.4 var(--taste-sans); color: var(--taste-ink-soft); }
+
+    /* Takeaway Bar */
+    .takeaway-bar {
+      background: var(--taste-surface);
+      border-left: 4px solid var(--taste-primary);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font: 400 12.5px/1.55 var(--taste-sans);
+      color: var(--taste-ink);
+    }
+    .takeaway-bar strong { color: var(--taste-primary); }
+
+    /* Tabs & Interactive Controls */
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--taste-line);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .tab-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .c-btn {
+      cursor: pointer;
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      color: var(--taste-ink);
+      padding: 7px 13px;
+      border-radius: 2px;
+      font: 600 12px/1.2 var(--taste-sans);
+      transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+    .c-btn:hover { border-color: var(--taste-primary); background: var(--taste-surface); }
+    .c-btn.active {
+      background: var(--taste-primary);
+      border-color: var(--taste-primary);
+      color: #ffffff;
+    }
+    .c-btn:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--taste-primary);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .c-btn, .pdf-row, tr.row-click { transition: none !important; }
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-radius: 2px;
+    }
+    .controls-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
+    .controls-right { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    input[type="search"], select {
+      background: var(--taste-ground);
+      color: var(--taste-ink);
+      border: 1px solid var(--taste-line);
+      border-radius: 2px;
+      padding: 6px 10px;
+      font: 400 12.5px/1.3 var(--taste-sans);
+    }
+    input[type="search"] { min-width: 220px; flex: 1; max-width: 360px; }
+
+    /* Demo PDF Page Container & Row Cards */
+    .pdf-sheet {
+      background: var(--taste-ground);
+      border: 1px solid var(--taste-line);
+      border-radius: 2px;
+      padding: 20px 22px 16px;
+    }
+    .pdf-sheet-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--taste-surface-alt);
+      margin-bottom: 12px;
+    }
+    .pdf-page-title { font: 600 16px/1.3 var(--taste-sans); color: var(--taste-ink); }
+    .pdf-page-sub { font: 400 12px/1.4 var(--taste-sans); color: var(--taste-ink-soft); margin-top: 2px; }
+    .pdf-page-indicator {
+      font: 700 13px/1 Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: var(--taste-primary);
+    }
+
+    .pdf-list { display: grid; gap: 9px; }
+    .pdf-row {
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-left: 3px solid var(--taste-surface-alt);
+      border-radius: 2px;
+      padding: 11px 14px;
+      transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+    .pdf-row:hover { border-color: var(--taste-primary); }
+    .pdf-row.tier-direct { border-left: 4px solid var(--taste-primary); }
+    .pdf-row.tier-parent { border-left: 4px solid var(--taste-teal); }
+    .pdf-row.tier-unicorn { border-left: 4px solid var(--taste-mid-blue); }
+
+    .pdf-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .pdf-main { flex-direction: column; align-items: flex-start; }
+    }
+    .pdf-left { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
+    .rank-badge {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--taste-ink); color: #ffffff;
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+      font: 700 11px/1 Arial, sans-serif; font-variant-numeric: tabular-nums;
+    }
+    .rank-badge.is-pub { background: var(--taste-primary); }
+    .sector-mono {
+      width: 30px; height: 30px; border-radius: 2px; flex-shrink: 0; margin-top: 1px;
+      display: grid; place-items: center;
+      font: 700 11px/1 Arial, sans-serif; color: #ffffff;
+    }
+    .comp-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .comp-name { font: 600 15.5px/1.25 var(--taste-sans); color: var(--taste-ink); }
+    .ticker-tag {
+      font: 700 11px/1 Arial, sans-serif;
+      padding: 2px 6px; border-radius: 2px;
+      border: 1px solid var(--taste-primary);
+      color: var(--taste-primary); background: var(--taste-ground);
+      font-variant-numeric: tabular-nums;
+    }
+    .ticker-tag.parent { border-color: var(--taste-teal); color: #24788f; }
+    .ticker-tag.unicorn { border-color: var(--taste-mid-blue); color: var(--taste-primary); background: var(--taste-pale-blue); }
+    .ticker-tag.sme { border-color: var(--taste-line); color: var(--taste-ink-soft); }
+    .comp-desc { font: 400 12px/1.45 var(--taste-sans); color: var(--taste-ink-soft); margin-top: 2px; }
+
+    .pdf-right { text-align: right; flex-shrink: 0; min-width: 155px; }
+    @media (max-width: 720px) { .pdf-right { text-align: left; } }
+    .ramp-hero-pct {
+      font: 700 22px/1.1 var(--taste-serif);
+      color: var(--taste-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .ramp-sub-pen {
+      font: 400 11.5px/1.35 Arial, var(--taste-sans);
+      color: var(--taste-ink-soft);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Investment Extension Strip inside PDF Card */
+    .ext-strip {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--taste-surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      font-size: 12px;
+    }
+    .ext-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      flex: 1;
+      min-width: 0;
+    }
+    .ext-kv { color: var(--taste-body); }
+    .ext-kv span.k { color: var(--taste-ink-soft); margin-right: 4px; }
+    .delta-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: var(--taste-ground);
+      border: 1px solid var(--taste-line);
+      font: 700 11px/1.2 Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .delta-badge.pos { color: var(--taste-pos); border-color: var(--taste-pos); }
+    .delta-badge.neg { color: var(--taste-neg); border-color: var(--taste-neg); }
+    .delta-badge.gap { color: var(--taste-neg); border-color: var(--taste-neg); }
+    .delta-badge.ok { color: var(--taste-pos); border-color: var(--taste-pos); }
+    .delta-badge.mid { color: var(--taste-primary); border-color: var(--taste-primary); }
+
+    .expand-btn {
+      cursor: pointer;
+      background: var(--taste-ground);
+      color: var(--taste-primary);
+      border: 1px solid var(--taste-primary);
+      border-radius: 2px;
+      padding: 4px 9px;
+      font: 600 11.5px/1.2 var(--taste-sans);
+      transition: background-color 150ms ease-out;
+      white-space: nowrap;
+    }
+    .expand-btn:hover { background: var(--taste-pale-blue); }
+
+    /* Inline Expanded Drawer inside PDF Card */
+    .row-drawer {
+      margin-top: 10px;
+      background: var(--taste-ground);
+      border: 1px solid var(--taste-line);
+      border-radius: 2px;
+      padding: 12px 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .drawer-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; }
+    @media (max-width: 820px) { .drawer-grid { grid-template-columns: 1fr; } }
+    .drawer-box {
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-radius: 2px;
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+    .drawer-box-title {
+      font: 700 11px/1.2 Arial, var(--taste-sans);
+      color: var(--taste-primary);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .bull-bear { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 720px) { .bull-bear { grid-template-columns: 1fr; } }
+    .bull-col {
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-left: 4px solid var(--taste-primary);
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+    .bear-col {
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-left: 4px solid var(--taste-neg);
+      padding: 9px 11px;
+      font-size: 12px;
+    }
+    .q-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .q-pill {
+      font: 400 11.5px/1.3 Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-radius: 2px;
+      padding: 2px 7px;
+    }
+    .q-pill strong.pos { color: var(--taste-pos); }
+    .q-pill strong.neg { color: var(--taste-neg); }
+
+    /* PDF Sheet Footer & Pagination */
+    .pdf-foot {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--taste-line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .footnote-italic {
+      font: italic 400 10.5px/1.4 var(--taste-sans);
+      color: var(--taste-footnote);
+    }
+    .pager { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+    .pg-btn {
+      cursor: pointer;
+      border: 1px solid var(--taste-line);
+      background: var(--taste-ground);
+      color: var(--taste-ink);
+      padding: 4px 9px;
+      border-radius: 2px;
+      font: 700 11.5px/1.2 Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+    .pg-btn:hover { border-color: var(--taste-primary); background: var(--taste-surface); }
+    .pg-btn.active { background: var(--taste-primary); border-color: var(--taste-primary); color: #ffffff; }
+    .pg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Methodology Box (How the ranking works) */
+    .method-box {
+      margin-top: 14px;
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-left: 4px solid var(--taste-teal);
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 720px) { .method-box { grid-template-columns: 1fr; } }
+
+    /* Public 2-col Cards (Tab 2) */
+    .pub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 980px) { .pub-grid { grid-template-columns: 1fr; } }
+    .pub-card {
+      background: var(--taste-ground);
+      border: 1px solid var(--taste-line);
+      border-top: 3px solid var(--taste-primary);
+      border-radius: 2px;
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .pub-card.is-parent { border-top-color: var(--taste-teal); }
+
+    /* Tables (Compact Mode / Unicorns) */
+    .table-box {
+      border: 1px solid var(--taste-line);
+      border-radius: 2px;
+      overflow-x: auto;
+      background: var(--taste-ground);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      background: var(--taste-header-blue);
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      font: 600 12px/1.3 var(--taste-sans);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--taste-surface-alt);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: var(--taste-surface); }
+    tr.row-click { cursor: pointer; transition: background-color 150ms ease-out; }
+    tr.row-click:hover { background: var(--taste-pale-blue) !important; }
+
+    /* Scatter & Matrix (Tab 4) */
+    .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    @media (max-width: 720px) { .matrix-grid { grid-template-columns: 1fr; } }
+    .m-cell {
+      background: var(--taste-surface);
+      border: 1px solid var(--taste-surface-alt);
+      border-radius: 2px;
+      padding: 12px 14px;
+    }
+    .m-cell.hi { background: #e3ecf8; border-color: #b8cbe6; }
+    .m-title { font: 600 13px/1.3 var(--taste-sans); color: var(--taste-primary); margin-bottom: 5px; }
+
+    .hidden { display: none !important; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(26, 35, 50, 0.55);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-panel {
+      background: var(--taste-ground); border: 1px solid var(--taste-line);
+      border-top: 4px solid var(--taste-primary); border-radius: 2px;
+      max-width: 820px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px 20px;
+    }
+
+    @media print {
+      .nav-row, .controls-bar, .pager, .expand-btn { display: none !important; }
+      body { padding: 0; }
+      .pdf-sheet { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="exec-header">
+      <div class="title-bar">
+        <div class="eyebrow">Ramp Rate Top 100 (2026) · Consulting Blue-Teal Investment Dossier</div>
+        <h1>美国企业真实消费百强：上市状态、财报回款、季度股价与背离诊断</h1>
+        <div class="sub-conclusion">直接上市老牌标的近 1 年均值 +53.50%（跑赢 IGV +63.23pp），上榜产品母公司均跌 -35.49%，高增不等于高回报</div>
+      </div>
+      <div class="bench-strip">
+        <span class="bench-chip">IGV 软件ETF 1Y: <strong style="color:var(--taste-neg)">-9.73%</strong></span>
+        <span class="bench-chip">SPY 1Y: <strong style="color:var(--taste-pos)">+5.49%</strong></span>
+        <span class="bench-chip">基准日: 2026-12-08</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-num">15 / 85</div>
+        <div class="kpi-lbl">百强资本归属分布</div>
+        <div class="kpi-note">直接上市 5 · 新IPO 4 · 母公司 5 · 并入 1</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-num pos">+53.50%</div>
+        <div class="kpi-lbl">A组 直接上市 1Y 均值 (N=5)</div>
+        <div class="kpi-note">跑赢软件基准 IGV +63.23pp · 利润率 r=+0.855</div>
+      </div>
+      <div class="kpi-tile teal">
+        <div class="kpi-num neg">-35.49%</div>
+        <div class="kpi-lbl">C组 上市母公司 1Y 均值 (N=5)</div>
+        <div class="kpi-note">Base44/Kling/C1高增难掩主业或CapEx压力</div>
+      </div>
+      <div class="kpi-tile teal">
+        <div class="kpi-num">Ø 104.7%</div>
+        <div class="kpi-lbl">B组 2026 新 IPO 年化波动</div>
+        <div class="kpi-note">较发行价均涨 +8.36%（CBRS 破发 -46.9%）</div>
+      </div>
+    </section>
+
+    <div class="takeaway-bar">
+      <strong>核心 Takeaway：</strong>Ramp 账单流向衡量的是「企业付费广度（渗透百分点净增）」，传导至财报与股价需经过<strong>净增规模 × 单客用量弹性 × 上市主体利润纯度</strong>三道过滤。2026 Q4 市场从追逐纯营收转向严苛定价「CapEx 融资缺口、单一客户集中度与自由现金流兑现」，由此造就 <code>NBIS</code>、<code>WDAY</code>、<code>WIX</code>、<code>1024.HK</code> 与 <code>CBRS</code> 等显著背离区。
+    </div>
+
+    <div class="nav-row">
+      <div class="tab-group">
+        <button class="c-btn active" data-tab="top100" type="button">1. TOP 100 演示 PDF 扩展榜 (#1–#100)</button>
+        <button class="c-btn" data-tab="public" type="button">2. 公开标的 6 维深度档案 (15)</button>
+        <button class="c-btn" data-tab="unicorns" type="button">3. 重点独角兽 IPO 池 (29)</button>
+        <button class="c-btn" data-tab="matrix" type="button">4. 四象限背离矩阵与相关性</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: TOP 100 PDF-STYLE PAGE -->
+    <section id="tab-top100">
+      <div class="controls-bar">
+        <div class="controls-left">
+          <input type="search" id="pdfSearch" placeholder="筛选 #1–#100 公司、代码 (NET/NBIS/WIX)、赛道或问题..." />
+          <select id="pdfStatus">
+            <option value="ALL">全部状态 (100家)</option>
+            <option value="PUBLIC">公开市场映射 (15家)</option>
+            <option value="GAP">存在显著/极端 Gap 标的</option>
+            <option value="PRIVATE_UNICORN">头部未上市独角兽 (29家)</option>
+            <option value="PRIVATE_SME">其他私营成长企业 (56家)</option>
+          </select>
+          <select id="pdfSector">
+            <option value="ALL">全部 7 大赛道</option>
+          </select>
+        </div>
+        <div class="controls-right">
+          <button class="c-btn active" id="modePdfBtn" type="button">演示 PDF 分页 (01–09)</button>
+          <button class="c-btn" id="modeStreamBtn" type="button">全量 100 连续流</button>
+          <button class="c-btn" id="modeTableBtn" type="button">咨询风速查表</button>
+        </div>
+      </div>
+
+      <div id="pdfSheetBox" class="pdf-sheet">
+        <div class="pdf-sheet-head">
+          <div>
+            <div class="pdf-page-title" id="pdfHeadTitle">100 fastest-growing software companies of 2026 · 投研扩展版</div>
+            <div class="pdf-page-sub" id="pdfHeadSub">仿 Ramp 9 页演示 PDF 排版（#1–#7 对应第 1 页），按 2025.10–2026.10 净增渗透百分点排序；点击任意卡片展开分季股价与多空观点</div>
+          </div>
+          <div class="pdf-page-indicator" id="pdfPageBadge">01 / 09</div>
+        </div>
+
+        <div id="pdfContentArea"></div>
+
+        <div class="method-box" id="methodBox">
+          <div>
+            <div style="font:600 15px/1.3 var(--taste-sans);color:var(--taste-ink);">How the ranking works<br/><span style="font-size:12px;color:var(--taste-primary);">方法论与三道传导阀</span></div>
+          </div>
+          <div style="font-size:12px;line-height:1.55;color:var(--taste-body);">
+            <strong>1. 原始口径：</strong>样本覆盖 Ramp 企业卡与账单平台 <strong>85,000+</strong> 家美国企业（2025.10–2026.10），排序依据是「付费企业占比净增百分点」，右侧百分比为相对同比增速（<code>NEW / N/A</code> 代表无去年可比基数）。<br/>
+            <strong>2. 投资传导校准：</strong>消费广度 ≠ 营收体量。判断某上榜公司能否兑现到财报与股价，必须穿透：<strong>① 净增绝对渗透（pp）</strong>（大盘抢份额 vs 小基数噪声）、<strong>② 单客用量弹性</strong>（按 Token/API 扩单能力）、<strong>③ 主体纯度与利润漏斗</strong>（是否被母公司稀释或被 CapEx/买量吞噬现金流）。
+          </div>
+        </div>
+
+        <div class="pdf-foot">
+          <div class="footnote-italic">注：蓝青冷灰咨询风重构版 · 原始数据核验自 Ramp-Rate-Top-100-December2026.pdf（01/09–09/09），行情与财报截止 2026-12-08；图表零背景网格线。</div>
+          <div class="pager" id="pdfPager"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PUBLIC 15 FULL DOSSIER -->
+    <section id="tab-public" class="hidden">
+      <div class="controls-bar">
+        <div class="controls-left">
+          <input type="search" id="pubSearch" placeholder="搜索公开标的、代码、应收/RPO 或多空关键词..." />
+          <select id="pubGroup">
+            <option value="ALL">全部公开映射 (15项)</option>
+            <option value="GAP">存在显著/极端 Gap (10项)</option>
+            <option value="A">A组：直接上市老牌 (5家+1并入)</option>
+            <option value="B">B组：2026 新 IPO (4家)</option>
+            <option value="C">C组：上市母公司 (5家)</option>
+          </select>
+        </div>
+      </div>
+      <div id="pubGrid" class="pub-grid"></div>
+      <div class="footnote-italic" style="margin-top:10px;">注：美股 12 只标的采用 Nasdaq 日线逐日精算分季涨跌幅；NEM.DE 与 1024.HK 采用公开季度收盘节点；2026 新 IPO 标的（B组）首季涨跌幅相对 IPO 发行价计算。</div>
+    </section>
+
+    <!-- TAB 3: UNICORNS -->
+    <section id="tab-unicorns" class="hidden">
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>独角兽 / 赛道</th>
+              <th>Ramp 增速 / 渗透</th>
+              <th>一级估值与 IPO 进展</th>
+              <th>核心问题</th>
+              <th>正向观点 vs 逆向风险</th>
+            </tr>
+          </thead>
+          <tbody id="uniBody"></tbody>
+        </table>
+      </div>
+      <div class="footnote-italic" style="margin-top:10px;">注：仅收录已核实公开披露的一级融资估值、ARR 里程碑或 IPO 计划；未披露财务数字绝不估算填表。</div>
+    </section>
+
+    <!-- TAB 4: 4-QUADRANT SCATTER & CORRELATION -->
+    <section id="tab-matrix" class="hidden">
+      <div class="pdf-sheet">
+        <div class="pdf-sheet-head">
+          <div>
+            <div class="pdf-page-title">消费流向 × 财报 × 股价：四象限背离定位图（点击圆点查看深度档案）</div>
+            <div class="pdf-page-sub">纯白底零网格线，保留零点轴线与 Ø 均值虚线；右上象限（#e3ecf8）为高消费动能 × 强股价共振区</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="xAxisSel">
+              <option value="ramp_pp_change">X轴：Ramp 净增渗透 (pp)</option>
+              <option value="log_ramp_yoy">X轴：log10(Ramp 同比增速%)</option>
+              <option value="rev_yoy_pct">X轴：Q3 财报营收增速 (%)</option>
+              <option value="op_margin_pct">X轴：营业利润率 (%)</option>
+            </select>
+            <select id="yAxisSel">
+              <option value="stock_perf">Y轴：股价表现 (1Y或较IPO%)</option>
+              <option value="drawdown_from_high_pct">Y轴：距高点回撤 (%)</option>
+              <option value="rev_yoy_pct">Y轴：Q3 财报营收增速 (%)</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <svg id="scatterSvg" viewBox="0 0 860 390" style="width:100%;min-width:540px;height:auto;display:block;"></svg>
+        </div>
+
+        <div class="matrix-grid">
+          <div class="m-cell">
+            <div class="m-title">象限 III｜慢传导重估 / 体量稀释（TENB, MSFT）</div>
+            <div style="font-size:12px;">Ramp 相对增速高达 +1,375%（TENB）或高渗透（MSFT 23%），但小基数或超大母体令财报不立即暴涨；TENB 靠 AI 安全重估领涨，MSFT 受 CapEx 周期压制。</div>
+          </div>
+          <div class="m-cell hi">
+            <div class="m-title">象限 I｜强正相关·共振领涨（NET, TWLO, DOCN）</div>
+            <div style="font-size:12px;">高纯度主业 + 营收加速 + Non-GAAP 营业利润率 17.5%–23% 同步兑现，近 1 年大涨 +40% 至 +76%。<code>DOCN</code> Q4 回调 43% 后性价比浮现。</div>
+          </div>
+          <div class="m-cell">
+            <div class="m-title">象限 II｜高增滞涨 / 极端背离错杀（NBIS, WIX, WDAY, NEM.DE, 1024.HK）</div>
+            <div style="font-size:12px;">业务或子产品狂飙但股价大跌 -6.6% 至 -69.5%：受重 CapEx 恐慌（NBIS）、AI 颠覆/买量压利润（WIX, 1024.HK）及席位压缩叙事（WDAY）错杀，属核心挖金矿区。</div>
+          </div>
+          <div class="m-cell">
+            <div class="m-title">象限 IV｜2026 超级 IPO · 高波博弈（ANT, SPCX, CBRS, BSP）</div>
+            <div style="font-size:12px;">年化波动率达 77%–122%。基本面强势但首发定价极高；<code>CBRS</code> 因 OpenAI 单一客户集中度从高点暴跌 -74%，<code>SPCX</code> 破发行价消化 58–60x P/S。</div>
+          </div>
+        </div>
+
+        <div class="takeaway-bar" style="margin-top:12px;margin-bottom:6px;">
+          <strong>相关性量化公式条：</strong>A+C 满 1 年组（N=10）中「净增渗透百分点 vs 1Y 股价」Pearson <strong>r = +0.536</strong>（Spearman ρ = +0.479），远高于「同比增速% vs 股价」的 ρ = +0.127；A 组内「营业利润率 vs 1Y 股价」<strong>r = +0.855</strong>（受样本量 N=5~10 限制，统计 p≥0.05，重在定性机制过滤）。
+        </div>
+        <div class="footnote-italic">注：散点图中深钴蓝为共振/正向标的，中青为 2026 新 IPO，警示深红为存在显著负向 Gap 标的；水平与垂直虚线为当前轴坐标均值 Ø。</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-bg hidden">
+    <div class="modal-panel" id="modalContent"></div>
+  </div>
+
+  <script>
+    const PART1 = [{"rank":1,"company":"Anthropic","sector":"前沿大模型与通用推理底座","description":"研发 Claude 系列大模型及配套工具的 AI 公司","ramp_growth_str":"+142%","ramp_penetration_str":"55%","is_public":true,"listing_status":"已上市 (2026-11-19 IPO)","listing_group":"B","symbol":"ANT","exchange":"NASDAQ","market_cap":"~$1.62T","valuation":"2026-10 ARR ~$81B (~20x ARR)","earnings_trend":"H1 2026营收$16.3B (~14x YoY) → Q2 $11.6B → 9M 2026 $33.2B；Q2首次GAAP营业利润率~8% (Adj ~19%)，毛利率~85%(净伙伴费69%)。","receivables_cash_quality":"9M经营现金流转正约$6.6B，商业回款远快于预期；但S-1披露至2045年高达$900.9B非可取消算力与云锁仓承诺(未来12个月到期约$70.7B)，形成巨额刚性表外/长期负债敞口。","stock_trend_summary":"IPO发行价$83，首日开盘$111.50/收$97.17，12个交易日内区间$73.85–$128.27，现收$115.68(较发行价+39.37%)，年化波动率122.41%。","gap_level":"中等Gap (基本面强验证，估值已抢跑)","gap_analysis":"Ramp净增+32.31pp反超OpenAI与ARR飙至$81B高度正相关，基本面与消费流向完全共振；主要Gap在于万亿市值与高波动博弈，短期已计入极高期望。","core_problem":"1) 刚性长期算力承诺($900.9B，12个月内$70.7B)与按量计费可变收入之间的周期错配；2) 1.62万亿美元体量下若企业增速边际放缓，极易引发剧烈估值回撤。","bull_case":"Claude与Claude Code夺下约32%企业LLM API份额，Ramp渗透率55%持续拉开身位；85%软件级毛利和9M $6.6B正经营现金流证伪“大模型永不盈利”空头叙事。","bear_case":"707亿美元未来12个月刚性算力账单对现金流纪律要求极高；且大模型推理降价、OpenAI(2027拟IPO)及开源模型竞争加剧可能挤压85%毛利率。","ret_1y_pct":null,"ret_since_ipo_pct":39.37,"ann_volatility_pct":122.41,"max_drawdown_pct":-15.71,"drawdown_from_high_pct":-9.82,"last_price":115.68,"currency":"USD","q3_rev_usd_m":16300.0,"rev_yoy_pct":1300.0,"op_margin_pct":8.0,"ramp_pp_change":32.31,"quarterly_prices":{"2025Q4":null,"2026Q1":null,"2026Q2":null,"2026Q3":null,"2026Q4TD":{"start_ref":83.0,"end_close":115.68,"ret_pct":39.37,"note":"vs_ipo_offer"}},"price_series":[{"d":"2026-11-19","c":97.17},{"d":"2026-11-20","c":88.91},{"d":"2026-11-23","c":87.64},{"d":"2026-11-24","c":81.91},{"d":"2026-11-25","c":82.79},{"d":"2026-11-27","c":91.88},{"d":"2026-11-30","c":106.45},{"d":"2026-12-01","c":110.76},{"d":"2026-12-02","c":111.78},{"d":"2026-12-03","c":121.04},{"d":"2026-12-04","c":126.0},{"d":"2026-12-07","c":115.68}],"price_source":"nasdaq_api_daily"},{"rank":2,"company":"Granola","sector":"个人高频工作流与通用 Agent 办公","description":"无需机器人进场的 AI 会议笔记与待办应用","ramp_growth_str":"+261%","ramp_penetration_str":"9%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-03 Series C融资$125M，估值$1.5B (Index Ventures领投)","valuation":"2026-03 Series C融资$125M，估值$1.5B (Index Ventures领投)","earnings_trend":"无公开财报；Ramp渗透9.29%(+261%)居应用层第1。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"消费极热，一级已给独角兽高溢价","core_problem":"纯会议记录插件护城河：Zoom/Teams原生AI纪要功能免费捆绑的替代风险。","bull_case":"零机器人入侵的极简本地体验，自发刷卡扩散极快。","bear_case":"大厂会议套件内置纪要一旦追平体验，单点工具留存承压。","quarterly_prices":null,"price_series":null},{"rank":3,"company":"Wispr Flow","sector":"个人高频工作流与通用 Agent 办公","description":"在任意软件内把语音转成流畅文本的听写工具","ramp_growth_str":"+368%","ramp_penetration_str":"8%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-08 Series B融资$280M，估值$2.0B (Menlo Ventures领投)","valuation":"2026-08 Series B融资$280M，估值$2.0B (Menlo Ventures领投)","earnings_trend":"无公开财报；Ramp渗透8.00%(+368%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"消费极热，一级估值达$2B","core_problem":"OS级系统权限(macOS/iOS)若被苹果/微软原生听写能力吞并。","bull_case":"跨全应用流畅输入层，高频刚需粘性极强。","bear_case":"操作系统原生语音输入迭代迅速，定价天花板受限。","quarterly_prices":null,"price_series":null},{"rank":4,"company":"xAI","sector":"前沿大模型与通用推理底座","description":"研发 Grok 等面向科学发现的大模型（官网现署 SpaceXSI）","ramp_growth_str":"+115%","ramp_penetration_str":"9%","is_public":true,"listing_status":"已上市 (2026-06-12 IPO)","listing_group":"B","symbol":"SPCX","exchange":"NASDAQ","market_cap":"~$1.87T–$1.90T","valuation":"Trailing P/S ~58x–60x","earnings_trend":"TTM营收~$32B (~+97% YoY)；Q3 2026营收$14.58B (+161% YoY)，净利$4.40B，Starlink营业利润率达38.6%。","receivables_cash_quality":"在手订单积压(Backlog)约$63B(未来12个月预计转化$42B)；Starlink与发射业务回款稳定，但AI超算中心建设导致集团层自由现金流承压，且近端积压存在关联方/集中度依赖。","stock_trend_summary":"IPO发行价$135，26Q2收$170.86(较发行+26.56%，高点$225.64) → 26Q3 -11.71% → 26Q4TD -15.02%，现$128.20(破发行价-5.04%)。","gap_level":"显著Gap (xAI大涨但母体估值消化)","gap_analysis":"xAI/SpaceXSI在Ramp渗透率翻倍至9.16%，但SPCX股价已回落至发行价下方；核心原因在于xAI仅是综合体的一部分，市场主锚在SpaceX 58–60x高P/S首发估值的消化与巨额AI基建烧钱。","core_problem":"1) 58–60x Trailing P/S处于全球大盘股极高分位；2) 多GW级AI算力中心CapEx吞噬自由现金流；3) xAI企业侧商业化纯度在股价中权重受Starlink/发射稀释。","bull_case":"商业火箭+低轨卫星全球绝对垄断，Starlink用户破千万且营业利润率38.6%；AI算力租赁段在Q3已贡献过半营收增速，构成“太空+AI能源”双底座。","bear_case":"首发估值透支数年成长，股价最大回撤已达-46.35%；Starship与AI基建持续高额CapEx令自由现金流深度为负，且高集中度订单转化存在时滞风险。","ret_1y_pct":null,"ret_since_ipo_pct":-5.04,"ann_volatility_pct":76.91,"max_drawdown_pct":-46.35,"drawdown_from_high_pct":-43.18,"last_price":128.2,"currency":"USD","q3_rev_usd_m":14580.0,"rev_yoy_pct":161.0,"op_margin_pct":38.6,"ramp_pp_change":4.89,"quarterly_prices":{"2025Q4":null,"2026Q1":null,"2026Q2":{"start_ref":135.0,"end_close":170.86,"ret_pct":26.56,"note":"vs_ipo_offer"},"2026Q3":{"start_ref":170.86,"end_close":150.86,"ret_pct":-11.71,"note":"qoq_close"},"2026Q4TD":{"start_ref":150.86,"end_close":128.2,"ret_pct":-15.02,"note":"qoq_close"}},"price_series":[{"d":"2026-06-12","c":160.95},{"d":"2026-06-25","c":153.0},{"d":"2026-07-08","c":148.3},{"d":"2026-07-20","c":119.85},{"d":"2026-07-31","c":108.37},{"d":"2026-08-12","c":146.15},{"d":"2026-08-24","c":135.0},{"d":"2026-09-03","c":149.74},{"d":"2026-09-16","c":150.88},{"d":"2026-09-28","c":145.47},{"d":"2026-10-08","c":160.57},{"d":"2026-10-20","c":147.79},{"d":"2026-11-02","c":136.37},{"d":"2026-11-12","c":139.94},{"d":"2026-11-24","c":125.81},{"d":"2026-12-07","c":128.2}],"price_source":"nasdaq_api_daily"},{"rank":5,"company":"Higgsfield AI","sector":"多模态创意生成与音视频生产","description":"将创意简报一键转为视频、图像与音频的生成平台","ramp_growth_str":"+453%","ramp_penetration_str":"6%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-08 Series B融资$400M，估值$5.4B (DST Global领投)","valuation":"2026-08 Series B融资$400M，估值$5.4B (DST Global领投)","earnings_trend":"无公开财报；Ramp渗透5.59%(+453%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"多模态创意赛道黑马，一级估值$5.4B","core_problem":"高昂视频生成GPU推理成本与客户按月订阅的价格战平衡。","bull_case":"广告/创意工作流直接商业化，渗透率跃升至近6%。","bear_case":"面临Kling AI、CapCut、Runway等巨头与低价API同质化竞争。","quarterly_prices":null,"price_series":null},{"rank":6,"company":"Supabase","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"基于开源 Postgres 的网页与移动应用后端平台","ramp_growth_str":"+115%","ramp_penetration_str":"7%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026年后期估值突破$10.5B (GIC/CapitalG等支持)，未递交S-1","valuation":"2026年后期估值突破$10.5B (GIC/CapitalG等支持)，未递交S-1","earnings_trend":"无公开财报；Ramp渗透7.10%(+115%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"Vibe Coding后端核心受益者","core_problem":"商业化转化率(大量免费/低客单开发者项目转向企业高客单付费)。","bull_case":"事实上的AI应用标准Postgres后端，与Lovable/Replit深度绑定。","bear_case":"AWS/Neon(已被Databricks收购)及传统云原生数据库降价竞争。","quarterly_prices":null,"price_series":null},{"rank":7,"company":"ElevenLabs","sector":"多模态创意生成与音视频生产","description":"专注语音 Agent、创意音频与开发者 API 的音频 AI 公司","ramp_growth_str":"+50%","ramp_penetration_str":"11%","is_public":false,"listing_status":"未上市 (计划2028 IPO)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026初D轮估值$11B，员工二级要约估值飙至$22B","valuation":"2026初D轮估值$11B，员工二级要约估值飙至$22B","earnings_trend":"无公开财报；Ramp渗透11.10%(+50%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"二级要约$22B估值极高，上市前或有消化","core_problem":"语音模型商品化(OpenAI/开源语音模型免费化)下的毛利与护城河。","bull_case":"企业客服语音Agent与API渗透超11%，音质与低延迟领先。","bear_case":"$22B一级估值对营收倍数要求极高，等待2028 IPO兑现。","quarterly_prices":null,"price_series":null},{"rank":8,"company":"Vercel","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"部署并运行网页应用与 AI Agent 的云平台","ramp_growth_str":"+36%","ramp_penetration_str":"12%","is_public":false,"listing_status":"未上市 (筹备IPO中)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"Series F估值$9.3B，CEO表示业务规模已达上市准备状态","valuation":"Series F估值$9.3B，CEO表示业务规模已达上市准备状态","earnings_trend":"无公开财报；Ramp渗透12.45%(+36%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"AI前端与Agent部署事实标准","core_problem":"低毛利底层云带宽/算力转嫁与高净值企业大单扩展速度。","bull_case":"12.45%渗透率稳居开发者部署第一梯队，直接承接AI建站红利。","bear_case":"Cloudflare Workers、Netlify等平台同质化竞争压缩定价权。","quarterly_prices":null,"price_series":null},{"rank":9,"company":"Cloudflare","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"提供全球网络、安全与性能优化的云基础设施","ramp_growth_str":"+29%","ramp_penetration_str":"14%","is_public":true,"listing_status":"已上市 (NYSE)","listing_group":"A","symbol":"NET","exchange":"NYSE","market_cap":"~$118B–$137B","valuation":"Trailing P/S ~50x / Fwd P/E ~167x–200x","earnings_trend":"连续加速：Q1 $639.8M (+34% YoY, Non-GAAP Op 11.4%) → Q2 $696.1M (+36%, Op 13.8%) → Q3 $782.5M (+39% 近4年新高, Op 17.5%)，Q4指引$845–846M (~+38%)。","receivables_cash_quality":"RPO稳健高增(Q1 $2.54B +36% YoY，Q2 cRPO ~+35%)，大客户($100K+ ARR)超4,400家(+25% YoY)，毛利率回升至71.2–73.1%，应收与账单同步健康。","stock_trend_summary":"25Q4 -9.17% → 26Q1 +4.66% → 26Q2 +18.87% → 26Q3 +41.59% → 26Q4TD +4.33%；近1年+75.99% (现$362.30，距52W高点仅-6.86%)。","gap_level":"无显著Gap (强正相关共振)","gap_analysis":"Ramp渗透率14.02%(+3.14pp)与Q1→Q3营收三连跳加速(34%→36%→39%)、股价+76%形成最标准的同步共振。","core_problem":"1) 约50x P/S和近200x Fwd P/E的高估值容错率极低；2) GAAP层面仍小幅亏损(-8.7% Op Margin，预计提前转盈)，AI边缘网络CapEx持续攀升。","bull_case":"非人类/Agent流量在2026年中首次突破全网50%，Workers与AI安全网关成为Agentic Internet默认底座与支付通道，且Q3年化营收突破$3B并向GAAP盈利拐点迈进。","bear_case":"高倍估值对利率波动和软件大盘回调高度敏感；若大客户净留存率(NRR)或AI推理流量变现稍有放缓，极易触发类似25Q4的估值急杀。","ret_1y_pct":75.99,"ret_since_ipo_pct":null,"ann_volatility_pct":68.42,"max_drawdown_pct":-36.76,"drawdown_from_high_pct":-6.86,"last_price":362.3,"currency":"USD","q3_rev_usd_m":782.5,"rev_yoy_pct":39.0,"op_margin_pct":17.5,"ramp_pp_change":3.14,"quarterly_prices":{"2025Q4":{"start_ref":217.06,"end_close":197.15,"ret_pct":-9.17,"note":"vs_q_first_close"},"2026Q1":{"start_ref":197.15,"end_close":206.34,"ret_pct":4.66,"note":"qoq_close"},"2026Q2":{"start_ref":206.34,"end_close":245.28,"ret_pct":18.87,"note":"qoq_close"},"2026Q3":{"start_ref":245.28,"end_close":347.28,"ret_pct":41.59,"note":"qoq_close"},"2026Q4TD":{"start_ref":347.28,"end_close":362.3,"ret_pct":4.33,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":217.06},{"d":"2025-10-29","c":227.38},{"d":"2025-11-26","c":196.99},{"d":"2025-12-24","c":202.66},{"d":"2026-01-26","c":189.35},{"d":"2026-02-24","c":163.81},{"d":"2026-03-24","c":213.15},{"d":"2026-04-22","c":207.56},{"d":"2026-05-19","c":206.73},{"d":"2026-06-17","c":226.87},{"d":"2026-07-17","c":277.66},{"d":"2026-08-14","c":315.78},{"d":"2026-09-14","c":330.36},{"d":"2026-10-09","c":360.93},{"d":"2026-11-06","c":268.75},{"d":"2026-12-07","c":362.3}],"price_source":"nasdaq_api_daily"},{"r":10,"n":"TypeSafe AI","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"打造嵌入软件内部做自主决策的自动化底座","g":"NEW","p":"3%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":11,"n":"Railway","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"一键部署应用、数据库、函数与后台任务的基建平台","g":"+209%","p":"4%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"rank":12,"company":"CapCut","sector":"多模态创意生成与音视频生产","description":"面向 YouTube、Instagram 等平台的图片与视频剪辑工具","ramp_growth_str":"+90%","ramp_penetration_str":"6%","is_public":false,"listing_status":"未上市 (字节跳动旗下)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"母公司字节跳动为未上市私营巨头","valuation":"母公司字节跳动为未上市私营巨头","earnings_trend":"无公开财报；Ramp渗透6%(+90%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"非独立上市主体，受母公司地缘与结构调整影响","core_problem":"欧美企业采购合规审查与跨境数据政策不确定性。","bull_case":"出海多模态剪辑绝对龙头，SMB营销预算渗透率达6%。","bear_case":"欧美合规与地缘政治摩擦限制其进入大型上市企业采购目录。","quarterly_prices":null,"price_series":null},{"rank":13,"company":"OpenAI","sector":"前沿大模型与通用推理底座","description":"ChatGPT 与 GPT 系列模型背后的 AI 研发与部署公司","ramp_growth_str":"+4%","ramp_penetration_str":"54%","is_public":false,"listing_status":"未上市 (PBC重组·秘密递表预计2027 IPO)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2025-10转为PBC并秘密递交IPO文件，一级/二级估值数千亿美元","valuation":"2025-10转为PBC并秘密递交IPO文件，一级/二级估值数千亿美元","earnings_trend":"无公开财报；Ramp渗透54%但同比仅+4%(被Anthropic反超)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"存在份额被Anthropic追赶的信号Gap","core_problem":"企业端编程/API心智被Claude侵蚀，且巨额训练CapEx何时盈利转正。","bull_case":"消费端ChatGPT壁垒深厚且仍居54%企业基盘，2027 IPO最大热点。","bear_case":"企业API增速(+4%)大幅落后于Anthropic(+142%)，商业化护城河受质疑。","quarterly_prices":null,"price_series":null},{"r":14,"n":"Netlify","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"支持用 AI 或代码构建网页项目并直接上线的部署平台","g":"+96%","p":"4%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":15,"company":"Tailscale","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"基于 WireGuard 搭建设备间加密私网的组网软件","ramp_growth_str":"+88%","ramp_penetration_str":"4%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"C轮融资$160M，估值$1.5B (Accel领投，2026-03收购Border0)","valuation":"C轮融资$160M，估值$1.5B (Accel领投，2026-03收购Border0)","earnings_trend":"无公开财报；Ramp渗透4%(+88%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"安全组网高口碑，渗透率稳步扩张","core_problem":"从小团队免费/刷卡向大型企业零信任替换传统VPN的破圈速度。","bull_case":"基于WireGuard零配置体验极佳，并购Border0补齐PAM权限。","bear_case":"面临Cloudflare Zero Trust等全栈安全大厂捆绑竞争。","quarterly_prices":null,"price_series":null},{"r":16,"n":"Resend","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"面向开发者、强调高送达率的邮件发送平台","g":"+233%","p":"3%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"rank":17,"company":"Twilio","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"提供通信、数据与安全 API 的客户交互开发套件","ramp_growth_str":"+16%","ramp_penetration_str":"14%","is_public":true,"listing_status":"已上市 (NYSE)","listing_group":"A","symbol":"TWLO","exchange":"NYSE","market_cap":"~$28.6B–$29.2B","valuation":"P/S ~5.0x / Fwd P/E ~27.5x","earnings_trend":"Q1 $1.41B (有机+16%) → Q2 $1.50B (有机+17%, DBNE升至116%) → Q3 $1.56B (有机+16%/报表+20%, Non-GAAP Op 20.9%)；但Q4有机指引放缓至11–12%。","receivables_cash_quality":"按量消耗模式为主，应收账款回款效率显著提升，驱动全年FCF指引上调至$1.19B–$1.20B(与Non-GAAP营业利润基本1:1匹配)，股权激励(SBC)占收比压降至10%以下。","stock_trend_summary":"25Q4 +38.50% → 26Q1 -11.54% → 26Q2 +63.99% → 26Q3 +41.74% → 26Q4TD -37.74%；近1年+39.92%，但从高点$308.40回撤-40.96%至$182.08。","gap_level":"轻微节奏Gap (Q4指引放缓触发回撤)","gap_analysis":"Ramp +16%与Q1–Q3有机增速+16%–17%精准咬合，Voice AI营收增速超20%；Q4股价急撤-37.7%源于市场对Q4有机指引降至11–12%的短期失望。","core_problem":"1) 传统低毛利短信(Messaging，占收约59%)仍拉低整体毛利率至~49%；2) Q4有机增速指引回落，引发市场对其重回高个位数增长的担忧。","bull_case":"AI语音Agent(ElevenLabs/Retell等)从Demo走向生产级呼叫中心必须依赖Twilio低延迟语音网与Conversation Relay，叠加~12亿美元自由现金流与27.5x合理PE，安全边际足。","bear_case":"短信通道受运营商转嫁费率与宏观营销预算影响大，毛利率天花板明显；若高毛利软件/语音AI增量未能抵消短信降速，估值难以重回高倍。","ret_1y_pct":39.92,"ret_since_ipo_pct":null,"ann_volatility_pct":62.41,"max_drawdown_pct":-42.88,"drawdown_from_high_pct":-40.96,"last_price":182.08,"currency":"USD","q3_rev_usd_m":1560.0,"rev_yoy_pct":16.0,"op_margin_pct":20.9,"ramp_pp_change":1.93,"quarterly_prices":{"2025Q4":{"start_ref":102.7,"end_close":142.24,"ret_pct":38.5,"note":"vs_q_first_close"},"2026Q1":{"start_ref":142.24,"end_close":125.82,"ret_pct":-11.54,"note":"qoq_close"},"2026Q2":{"start_ref":125.82,"end_close":206.33,"ret_pct":63.99,"note":"qoq_close"},"2026Q3":{"start_ref":206.33,"end_close":292.46,"ret_pct":41.74,"note":"qoq_close"},"2026Q4TD":{"start_ref":292.46,"end_close":182.08,"ret_pct":-37.74,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":102.7},{"d":"2025-10-29","c":111.61},{"d":"2025-11-26","c":127.01},{"d":"2025-12-24","c":140.31},{"d":"2026-01-26","c":133.97},{"d":"2026-02-24","c":113.85},{"d":"2026-03-24","c":122.79},{"d":"2026-04-22","c":150.45},{"d":"2026-05-19","c":195.95},{"d":"2026-06-17","c":188.11},{"d":"2026-07-17","c":206.78},{"d":"2026-08-14","c":238.2},{"d":"2026-09-14","c":231.88},{"d":"2026-10-09","c":289.47},{"d":"2026-11-06","c":202.02},{"d":"2026-12-07","c":182.08}],"price_source":"nasdaq_api_daily"},{"rank":18,"company":"Lovable","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"把自然语言描述直接变成可托管全栈软件的生成平台","ramp_growth_str":"+27%","ramp_penetration_str":"7%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-08 Series C估值达$13.3B","valuation":"2026-08 Series C估值达$13.3B","earnings_trend":"无公开财报；Ramp渗透7%(+27%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"半年估值飙至$13.3B，二级市场尚无对应标的","core_problem":"Vibe Coding用户留存率(建完原型后是继续付费还是迁回Cursor/VS Code)。","bull_case":"自然语言生成全栈软件品类定义者，企业渗透迅速冲上7%。","bear_case":"巨头(Anthropic Claude Code/OpenAI)及Replit/Wix Base44贴身肉搏。","quarterly_prices":null,"price_series":null},{"rank":19,"company":"GitHub","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"托管代码并支撑软件构建、扩展与发布的开发者平台","ramp_growth_str":"+6%","ramp_penetration_str":"23%","is_public":true,"listing_status":"母公司上市 (NASDAQ)","listing_group":"C","symbol":"MSFT","exchange":"NASDAQ","market_cap":"~$3.34T–$3.95T","valuation":"Forward P/E ~27x","earnings_trend":"CY26稳健高增：Q1(FY26Q3) $82.9B (+18%, Azure +40%) → Q2(FY26Q4) $90.0B (+18%, Azure +43%) → Q3(FY27Q1) $92.28B (+18.8%, Azure +48%, Op Margin 49.8%)。","receivables_cash_quality":"商业RPO暴增至$678B(+84% YoY)，现金回款与经营现金流极其强劲；但巨额AI数据中心CapEx持续考验短期自由现金流回报率(ROIC)。","stock_trend_summary":"25Q4 -6.94% → 26Q1 -23.46% → 26Q2 +0.77% → 26Q3 +37.50% → 26Q4TD -10.59%；近1年-6.61% (现$458.57)，波动率32.17%为全样本最低。","gap_level":"主体体量Gap (GitHub仅占0.3%营收)","gap_analysis":"GitHub在Ramp渗透率高达23%、Copilot达~$10亿体量且Azure增速回升至48%，但微软总营收年盘近$3,700亿，GitHub信号无法独立拉动股价，整体受万亿CapEx回报争论压制。","core_problem":"1) 巨额AI基建CapEx折旧周期与自由现金流增速剪刀差；2) GitHub在Coding Agent赛道面临Cursor/Claude Code/Replit分流压力。","bull_case":"Azure年化规模破千亿美元且加速至+48%，$678B商业RPO锁定未来多年企业AI上云红利，49.8%营业利润率与27x Fwd PE具防御配置价值。","bear_case":"AI CapEx军备竞赛若长期压低ROIC，且应用层Copilot ARPU提升慢于预期，万亿市值将面临持续估值压缩。","ret_1y_pct":-6.61,"ret_since_ipo_pct":null,"ann_volatility_pct":32.17,"max_drawdown_pct":-34.91,"drawdown_from_high_pct":-17.99,"last_price":458.57,"currency":"USD","q3_rev_usd_m":92280.0,"rev_yoy_pct":18.8,"op_margin_pct":49.8,"ramp_pp_change":1.3,"quarterly_prices":{"2025Q4":{"start_ref":519.71,"end_close":483.62,"ret_pct":-6.94,"note":"vs_q_first_close"},"2026Q1":{"start_ref":483.62,"end_close":370.17,"ret_pct":-23.46,"note":"qoq_close"},"2026Q2":{"start_ref":370.17,"end_close":373.02,"ret_pct":0.77,"note":"qoq_close"},"2026Q3":{"start_ref":373.02,"end_close":512.9,"ret_pct":37.5,"note":"qoq_close"},"2026Q4TD":{"start_ref":512.9,"end_close":458.57,"ret_pct":-10.59,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":519.71},{"d":"2025-10-29","c":541.55},{"d":"2025-11-26","c":485.5},{"d":"2025-12-24","c":488.02},{"d":"2026-01-26","c":470.28},{"d":"2026-02-24","c":389.0},{"d":"2026-03-24","c":372.74},{"d":"2026-04-22","c":432.92},{"d":"2026-05-19","c":417.42},{"d":"2026-06-17","c":378.91},{"d":"2026-07-17","c":393.82},{"d":"2026-08-14","c":495.4},{"d":"2026-09-14","c":505.41},{"d":"2026-10-09","c":535.07},{"d":"2026-11-06","c":530.61},{"d":"2026-12-07","c":458.57}],"price_source":"nasdaq_api_daily"},{"r":20,"n":"Apify","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"面向 AI 建造者的网页抓取与公开网络数据平台","g":"+99%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":21,"company":"Replit","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"浏览器内编码并支持提示词建站托管的开发环境","ramp_growth_str":"+38%","ramp_penetration_str":"5%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-03 Series D估值$9.0B","valuation":"2026-03 Series D估值$9.0B","earnings_trend":"无公开财报；Ramp渗透5%(+38%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"一级估值$9B，商业化向企业团队延伸","core_problem":"AI编程入口碎片化下的客单价与计算毛利控制。","bull_case":"云端零配置IDE+托管闭环，教育与非研发岗位渗透力强。","bear_case":"面临Lovable、Base44及Cursor等本地/云端工具分流。","quarterly_prices":null,"price_series":null},{"rank":22,"company":"Linear","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"让研发团队与 Agent 并肩协作的需求追踪与规划系统","ramp_growth_str":"+22%","ramp_penetration_str":"7%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"员工要约估值$2.5B，ARR已突破$100M","valuation":"员工要约估值$2.5B，ARR已突破$100M","earnings_trend":"披露ARR > $100M；Ramp渗透7%(+22%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"高人效口碑极佳，估值相对理性","core_problem":"如何突破研发部门，向全公司PM/高管层取代Jira。","bull_case":"AI Agent协同开发新标准，7%企业渗透且ARR破亿。","bear_case":"Atlassian Jira在大型传统企业中的深厚锁定效应。","quarterly_prices":null,"price_series":null},{"r":23,"n":"Blacksmith","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"更快更省的 GitHub Actions 执行器无缝替代方案","g":"+198%","p":"2%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":24,"n":"Juicebox","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"内置搜寻与寻访候选人 Agent 的 AI 招聘平台","g":"+84%","p":"2%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":25,"company":"Fireworks AI","sector":"算力、推理托管与 GPU 云","description":"面向企业的开源模型运行、组合与训练平台","ramp_growth_str":"+239%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-07 Series D估值$17.5B (后续融资估值更高)","valuation":"2026-07 Series D估值$17.5B (后续融资估值更高)","earnings_trend":"无公开财报；Ramp渗透1%(+239%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"开源推理需求极强但一级估值已达$17.5B+","core_problem":"开源模型推理托管同质化价格战(Baseten/DeepInfra/Together贴身战)。","bull_case":"受益于企业开源混编与低延迟微调刚需，增速+239%。","bear_case":"推理API毛利率偏薄且缺乏硬件独占壁垒。","quarterly_prices":null,"price_series":null},{"r":26,"n":"Paper","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"让团队、Coding Agents、代码与数据共享同一画布的设计工具","g":"+10,300%","p":"1%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"rank":27,"company":"fal","sector":"算力、推理托管与 GPU 云","description":"提供图、视频、音频、3D 生成 API 与 GPU 托管的开发者平台","ramp_growth_str":"+216%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026年末一级估值突破$16B","valuation":"2026年末一级估值突破$16B","earnings_trend":"无公开财报；Ramp渗透1%(+216%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"多模态基础设施卖水人，估值飙至$16B","core_problem":"下游自建推理集群后API调用量留存与算力转售毛利。","bull_case":"几乎所有图/视频/3D AI应用的底层推理接口，坐收多模态红利。","bear_case":"一级$16B估值已计入极高增长，面临Nebius/Modal交叉竞争。","quarterly_prices":null,"price_series":null},{"rank":28,"company":"Manus","sector":"个人高频工作流与通用 Agent 办公","description":"可自主执行多步骤任务的通用型 AI Agent","ramp_growth_str":"+72%","ramp_penetration_str":"2%","is_public":false,"listing_status":"未上市 (独立运营中)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2025-12曾被Meta约$2–2.5B收购，2026-08因监管合规恢复独立运营","valuation":"2025-12曾被Meta约$2–2.5B收购，2026-08因监管合规恢复独立运营","earnings_trend":"无公开财报；Ramp渗透2%(+72%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"并购逆转带来治理与架构重构摩擦","core_problem":"合规分拆与数据迁移对产品迭代及北美企业采购信任度的影响。","bull_case":"通用多步Agent最早打穿美国企业刷卡付费的产品之一。","bear_case":"面临Claude/ChatGPT原生Agent及Genspark直接竞争。","quarterly_prices":null,"price_series":null},{"rank":29,"company":"Base44","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"无需写代码、用白话即可搭建应用、网站与 Agent 的平台","ramp_growth_str":"+200%","ramp_penetration_str":"1%","is_public":true,"listing_status":"母公司上市 (NASDAQ)","listing_group":"C","symbol":"WIX","exchange":"NASDAQ","market_cap":"~$2.70B–$2.80B","valuation":"P/S ~1.2x (极度压缩)","earnings_trend":"Q1 $541.2M (+14%, Bookings +15%) → Q2 $563.1M (+15%, Bookings +12%) → Q3 $570.2M (+12.9%)；Base44 ARR从25年底$59M飙至26年末近$250M。","receivables_cash_quality":"总Bookings保持双位数正增且新用户队列Bookings曾大增50%，回款预收正常；但Base44激进买量(CAC)与高昂GPU推理成本迫使全年FCF利润率预期下调至~16%。","stock_trend_summary":"25Q4 -32.45% → 26Q1 -13.30% → 26Q2 -49.63% → 26Q3 +58.98% → 26Q4TD -12.67%；近1年暴跌-37.32% (现$62.99，最大回撤-73.71%)。","gap_level":"极端负向Gap (Base44飙涨200% vs 股价跌37%)","gap_analysis":"Base44 ARR已占Wix年化营收超10%且增速高达+200%，但股价被腰斩至1.2x P/S：华尔街将其归类为“被Vibe Coding颠覆的传统建站股”，同时不满其用烧利润买量来换取Base44增长。","core_problem":"1) 传统Partners代理建站渠道增速放缓引发主业萎缩恐慌；2) Base44激进营销和算力开支严重拖累短期FCF利润率并迫使公司裁员约20%重构。","bull_case":"1.2x P/S已按“濒临淘汰”定价，而Base44证明Wix成功孵化出年化$2.5亿的AI原生产线；自研模型Base 1上线压低推理成本后，一旦营销杠杆释放将迎来戴维斯双击。","bear_case":"传统拖拽建站护城河被Lovable/Replit/Claude Code长期侵蚀；若Base44高流失率(Vibe Coding尝鲜用户留存风险)导致高CAC无法回本，现金流将继续恶化。","ret_1y_pct":-37.32,"ret_since_ipo_pct":null,"ann_volatility_pct":73.31,"max_drawdown_pct":-73.71,"drawdown_from_high_pct":-42.05,"last_price":62.99,"currency":"USD","q3_rev_usd_m":570.2,"rev_yoy_pct":12.9,"op_margin_pct":16.0,"ramp_pp_change":0.67,"quarterly_prices":{"2025Q4":{"start_ref":153.79,"end_close":103.89,"ret_pct":-32.45,"note":"vs_q_first_close"},"2026Q1":{"start_ref":103.89,"end_close":90.07,"ret_pct":-13.3,"note":"qoq_close"},"2026Q2":{"start_ref":90.07,"end_close":45.37,"ret_pct":-49.63,"note":"qoq_close"},"2026Q3":{"start_ref":45.37,"end_close":72.13,"ret_pct":58.98,"note":"qoq_close"},"2026Q4TD":{"start_ref":72.13,"end_close":62.99,"ret_pct":-12.67,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":153.79},{"d":"2025-10-29","c":135.89},{"d":"2025-11-26","c":95.77},{"d":"2025-12-24","c":105.43},{"d":"2026-01-26","c":89.73},{"d":"2026-02-24","c":65.49},{"d":"2026-03-24","c":88.1},{"d":"2026-04-22","c":76.88},{"d":"2026-05-19","c":53.42},{"d":"2026-06-17","c":42.05},{"d":"2026-07-17","c":51.45},{"d":"2026-08-14","c":74.13},{"d":"2026-09-14","c":83.33},{"d":"2026-10-09","c":76.56},{"d":"2026-11-06","c":76.09},{"d":"2026-12-07","c":62.99}],"price_source":"nasdaq_api_daily"},{"r":30,"n":"Render","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"面向开发者的应用部署与云托管平台","g":"+47%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":31,"n":"PostHog","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"集会话回放、特性开关、实验与调研于一体的开源产品分析套件","g":"+46%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":32,"company":"HeyGen","sector":"多模态创意生成与音视频生产","description":"支持数字分身出镜、翻译与剪辑的 AI 视频平台","ramp_growth_str":"+41%","ramp_penetration_str":"3%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026年中ARR突破$200M","valuation":"2026年中ARR突破$200M","earnings_trend":"披露ARR > $200M；Ramp渗透3%(+41%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"2亿美金ARR现金牛，暂未启动IPO","core_problem":"数字人视频生成趋向大模型内生能力后的差异化壁垒。","bull_case":"出海标杆，跨国营销与本地化翻译视频ROI明确。","bear_case":"Sora/Kling等通用基础视频模型原生口型与一致性能力追赶。","quarterly_prices":null,"price_series":null},{"r":33,"n":"CodeRabbit","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"自动做 Code Review、分流 PR 并扫描代码安全漏洞的工具","g":"+66%","p":"2%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":34,"company":"Modal","sector":"算力、推理托管与 GPU 云","description":"在 CPU 与 GPU 上运行数据、AI 与机器学习代码的云平台","ramp_growth_str":"+154%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-10 Series D融资$750M","valuation":"2026-10 Series D融资$750M","earnings_trend":"无公开财报；Ramp渗透1%(+154%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"Serverless GPU赛道核心玩家","core_problem":"重GPU资产租赁周期与超大云厂Serverless容器竞争。","bull_case":"开发者按秒计费的无服务器GPU体验极佳，AI推理起量快。","bear_case":"Baseten、Fireworks及RunPod在推理云层面的直接重叠。","quarterly_prices":null,"price_series":null},{"rank":35,"company":"DeepSeek","sector":"前沿大模型与通用推理底座","description":"提供网页聊天、桌面客户端与开发者 API 的大语言模型厂商","ramp_growth_str":"N/A","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (筹备科创板IPO)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"选定中信证券筹备上海科创板IPO，瞄准约$75B估值","valuation":"选定中信证券筹备上海科创板IPO，瞄准约$75B估值","earnings_trend":"无公开财报；Ramp直接刷卡渗透1%(N/A)，但通过托管云实际用量被低估。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"直接刷卡低估实际用量(大量通过Fireworks/Nebius调用)","core_problem":"海外企业直接采购的中国模型数据合规限制与开源商业化变现效率。","bull_case":"全球开源模型性价比标杆，倒逼企业多模型混编架构普及。","bear_case":"企业直连占比受地缘合规限制，主要影响力在开源生态。","quarterly_prices":null,"price_series":null}];
+    const PART2 = [{"r":36,"n":"Substack","s":"多模态创意生成与音视频生产","desc":"供作者、播客主与创作者发布并获取付费订阅的平台","g":"+66%","p":"2%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":37,"n":"Apollo.io","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"融合联系人库、AI 调研 Agent 与触达工具的获客增长平台","g":"+11%","p":"8%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":38,"n":"DataForSEO","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"通过 API 提供 SEO 与数字营销数据的服务商","g":"+400%","p":"1%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":39,"n":"n8n","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"以可视化可审查工作流构建自动化与 AI Agent 的平台","g":"+22%","p":"4%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":40,"company":"Perplexity AI","sector":"前沿大模型与通用推理底座","description":"联网检索并给出带引用来源答案的 AI 搜索引擎","ramp_growth_str":"+10%","ramp_penetration_str":"8%","is_public":false,"listing_status":"未上市 (最早2027 Q1拟IPO)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"ARR突破$1B阈值，CEO暗示若增速超预期不排除2027 Q1递表IPO","valuation":"ARR突破$1B阈值，CEO暗示若增速超预期不排除2027 Q1递表IPO","earnings_trend":"披露ARR > $1B；Ramp渗透8%(+10%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"ARR破10亿但Ramp同比仅+10%(增速放缓信号)","core_problem":"Google AI Overviews与ChatGPT Search免费普及对付费订阅的冲击。","bull_case":"成功将AI搜索商业化跑通至$10亿ARR，8%企业渗透打底。","bear_case":"Ramp端企业增速已放缓至+10%，需证明企业级API与广告新曲线。","quarterly_prices":null,"price_series":null},{"rank":41,"company":"ClickHouse","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"面向分析、可观测性与安全的开源数据库及云平台","ramp_growth_str":"+62%","ramp_penetration_str":"2%","is_public":false,"listing_status":"未上市 (筹备未来IPO中)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"D轮估值$15B，董事会引入多位上市公司高管筹备上市","valuation":"D轮估值$15B，董事会引入多位上市公司高管筹备上市","earnings_trend":"无公开财报；Ramp渗透2%(+62%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"AI可观测性与安全日志核心数据底座","core_problem":"与Snowflake、Datadog在云原生实时分析预算上的正面交锋。","bull_case":"列式实时分析性能极强，吃满AI Agent海量日志与可观测性需求。","bear_case":"企业从开源自建迁移至ClickHouse Cloud的付费转化率。","quarterly_prices":null,"price_series":null},{"rank":42,"company":"Neon","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"支持分支、认证、存储与函数的无服务器 Postgres 后端","ramp_growth_str":"+80%","ramp_penetration_str":"2%","is_public":false,"listing_status":"已被未上市巨头收购 (Databricks)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2025-05被Databricks约$1B收购；Databricks估值超$190B且暂不急于IPO","valuation":"2025-05被Databricks约$1B收购；Databricks估值超$190B且暂不急于IPO","earnings_trend":"无公开财报；Ramp渗透2%(+80%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"已并入未上市巨头Databricks","core_problem":"作为Databricks生态内组件后的独立商业化弹性。","bull_case":"无服务器Postgres分支能力极契合AI Coding Agents生成数据库。","bear_case":"与Supabase、PlanetScale在开发者心智上的持续争夺。","quarterly_prices":null,"price_series":null},{"rank":43,"company":"RunPod","sector":"算力、推理托管与 GPU 云","description":"提供按需 GPU 供训练、微调与部署 AI 模型的算力云","ramp_growth_str":"+84%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-06获Summit Partners领投$100M成长轮，估值$1.0B","valuation":"2026-06获Summit Partners领投$100M成长轮，估值$1.0B","earnings_trend":"无公开财报；Ramp渗透1%(+84%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"高性价比弹性GPU算力云","core_problem":"纯GPU算力租赁的低壁垒价格战与硬件折旧压力。","bull_case":"按需GPU集群成本优势明显，中小AI团队首选。","bear_case":"面临Vast.ai、Nebius及超大规模云厂降价挤压。","quarterly_prices":null,"price_series":null},{"r":44,"n":"Genspark","s":"个人高频工作流与通用 Agent 办公","desc":"把调研、写作等任务交由 AI Agent 完成的智能工作空间","g":"+135%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":45,"n":"Browserbase","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"让 AI Agent 直接操作网站的云端浏览器与网页工具","g":"+86%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":46,"company":"Cerebras","sector":"算力、推理托管与 GPU 云","description":"基于晶圆级芯片提供云端与本地高速 AI 推理的算力厂商","ramp_growth_str":"+316%","ramp_penetration_str":"1%","is_public":true,"listing_status":"已上市 (2026-05-14 IPO)","listing_group":"B","symbol":"CBRS","exchange":"NASDAQ","market_cap":"~$25.8B–$30.6B","valuation":"2026E Core P/S ~27x–32x","earnings_trend":"2025全收$510M → Q3 2026 GAAP营收$210.8M (+55% YoY)，Core Non-GAAP营收$230.9M (+70% YoY，云收入+260%+)，上调2026全年Core指引至$940–960M。","receivables_cash_quality":"Q3在手积压RPO高达$26.1B，但极度集中于OpenAI(占当期营收约1/3及绝大部分积压)；毛利率仅41%(偏硬件与内存转嫁成本)，Non-GAAP营业利润率-14%(预计Q4近盈亏平衡)。","stock_trend_summary":"IPO发行价$185，首日爆炒至$311.07(26Q2收$221，+19.46% vs 发行价) → 26Q3 -19.62% → 26Q4TD -44.68%；现$98.28(较发行价-46.88%，较首日-68.41%)。","gap_level":"极端负向Gap (Ramp+316%/云+260% vs 股价腰斩)","gap_analysis":"基本面云推理高速扩张且在手订单庞大，但股价经历-73.7%惨烈回撤：核心源于OpenAI传出部分超高速推理切回Nvidia且未达内部营收目标，引爆单一客户集中度危机与锁定期抛压。","core_problem":"1) OpenAI单一大客户依赖度过高；2) 41%毛利率显著低于软件/ASIC巨头，且仍处于营业亏损状态；3) IPO首日透支炒作后的估值出清。","bull_case":"晶圆级芯片WSE在低延迟推理上具备物理级速度优势，云收入+260%+且Q4毛利率指引回升至47–49%、营业利润率有望转正，若成功导入非OpenAI大客户将触发超跌反弹。","bear_case":"若OpenAI自研芯片或继续向Nvidia回流，$26.1B积压订单的履约确定性将被质疑；同时30x P/S对41%毛利率的硬件属性依然不便宜。","ret_1y_pct":null,"ret_since_ipo_pct":-46.88,"ann_volatility_pct":118.25,"max_drawdown_pct":-73.73,"drawdown_from_high_pct":-74.56,"last_price":98.28,"currency":"USD","q3_rev_usd_m":230.9,"rev_yoy_pct":70.0,"op_margin_pct":-14.0,"ramp_pp_change":0.76,"quarterly_prices":{"2025Q4":null,"2026Q1":null,"2026Q2":{"start_ref":185.0,"end_close":221.0,"ret_pct":19.46,"note":"vs_ipo_offer"},"2026Q3":{"start_ref":221.0,"end_close":177.65,"ret_pct":-19.62,"note":"qoq_close"},"2026Q4TD":{"start_ref":177.65,"end_close":98.28,"ret_pct":-44.68,"note":"qoq_close"}},"price_series":[{"d":"2026-05-14","c":311.07},{"d":"2026-05-28","c":242.59},{"d":"2026-06-11","c":226.55},{"d":"2026-06-25","c":168.52},{"d":"2026-07-10","c":215.08},{"d":"2026-07-23","c":220.0},{"d":"2026-08-06","c":211.3},{"d":"2026-08-19","c":215.69},{"d":"2026-09-02","c":184.52},{"d":"2026-09-16","c":190.47},{"d":"2026-09-30","c":177.65},{"d":"2026-10-13","c":149.09},{"d":"2026-10-27","c":119.31},{"d":"2026-11-09","c":96.7},{"d":"2026-11-23","c":98.51},{"d":"2026-12-07","c":98.28}],"price_source":"nasdaq_api_daily"},{"r":47,"n":"Fly.io","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"运行在自有硬件上的开发者公有云平台","g":"+61%","p":"2%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":48,"n":"HeyReach","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"不限发送账号数、固定月费的 LinkedIn 自动化触达工具","g":"+88%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":49,"n":"Windsor.ai","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"打通营销等多类数据源并做 AI 辅助分析报告的平台","g":"+369%","p":"1%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":50,"n":"Meshy","s":"多模态创意生成与音视频生产","desc":"一分钟内将文字或图片转为 3D 模型的生成工具","g":"+204%","p":"1%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":51,"n":"Gamma","s":"个人高频工作流与通用 Agent 办公","desc":"用文字提示词直接生成演示文稿、网页与社媒内容的工具","g":"+28%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":52,"company":"Tenable","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"跨 IT、云端与运营技术环境发现并排序安全漏洞的平台","ramp_growth_str":"+1,375%","ramp_penetration_str":"1%","is_public":true,"listing_status":"已上市 (NASDAQ)","listing_group":"A","symbol":"TENB","exchange":"NASDAQ","market_cap":"~$6.2B–$6.5B","valuation":"Trailing EV/Sales ~5.82x (Fwd ~5.2–5.5x)","earnings_trend":"营收平稳：Q1 $262.1M (+9.6% YoY) → Q2 $268.5M (+8.6%) → Q3 $276.4M (+9.5%, ARR/RPO $1.06B +14.4%)；Non-GAAP营业利润率从Q1 23.6%升至Q3 27.1%(+380bps)。","receivables_cash_quality":"Q1经营现金流$88M，ARR与递延收入增长(+14.4%)持续领先表观营收增速(+9.5%)，企业回款与现金流转化质量极高，且通过低息可转债置换压降利息支出。","stock_trend_summary":"25Q4 -18.50% → 26Q1 -28.11% → 26Q2 +118.03% → 26Q3 -1.33% → 26Q4TD +48.94%；近1年大涨+104.68% (现$54.20，接近52W高点$58.40)。","gap_level":"正向估值修复Gap (Ramp+1375%领先财报)","gap_analysis":"Ramp增速+1,375%与股价+104.7%方向一致，但财报总营收仅+9.5%：因Ramp渗透率刚到1%(小基数)，尚不足以撬动$10.8亿存量大盘，但Tenable One+Hexa AI重估了其估值倍数。","core_problem":"1) 表观营收增速始终卡在9–10%区间，尚未出现拐点式加速；2) 暴露管理赛道面临CrowdStrike、Microsoft等巨头挤压，且股价大涨后已接近华尔街一致目标价。","bull_case":"Tenable One平台已占新签业务的50%，Hexa AI驱动AI暴露面治理与影子AI权限审计，27.1%营业利润率与低估值修复空间仍存。","bear_case":"若企业漏洞扫描预算被CSPM或云原生平台打包替代，1%的Ramp中小企业增量无法转化为整体营收突破15%，高位存在透支风险。","ret_1y_pct":104.68,"ret_since_ipo_pct":null,"ann_volatility_pct":61.3,"max_drawdown_pct":-47.34,"drawdown_from_high_pct":-5.66,"last_price":54.2,"currency":"USD","q3_rev_usd_m":276.4,"rev_yoy_pct":9.5,"op_margin_pct":27.1,"ramp_pp_change":0.93,"quarterly_prices":{"2025Q4":{"start_ref":28.87,"end_close":23.53,"ret_pct":-18.5,"note":"vs_q_first_close"},"2026Q1":{"start_ref":23.53,"end_close":16.91,"ret_pct":-28.11,"note":"qoq_close"},"2026Q2":{"start_ref":16.91,"end_close":36.88,"ret_pct":118.03,"note":"qoq_close"},"2026Q3":{"start_ref":36.88,"end_close":36.39,"ret_pct":-1.33,"note":"qoq_close"},"2026Q4TD":{"start_ref":36.39,"end_close":54.2,"ret_pct":48.94,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":28.87},{"d":"2025-10-29","c":28.64},{"d":"2025-11-26","c":26.27},{"d":"2025-12-24","c":24.17},{"d":"2026-01-26","c":23.11},{"d":"2026-02-24","c":18.29},{"d":"2026-03-24","c":18.94},{"d":"2026-04-22","c":20.57},{"d":"2026-05-19","c":25.25},{"d":"2026-06-17","c":26.88},{"d":"2026-07-17","c":39.88},{"d":"2026-08-14","c":38.33},{"d":"2026-09-14","c":35.08},{"d":"2026-10-09","c":41.59},{"d":"2026-11-06","c":42.13},{"d":"2026-12-07","c":54.2}],"price_source":"nasdaq_api_daily"},{"r":53,"n":"Metricool","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"一站式规划、发布与评估社交媒体帖子的运营后台","g":"+74%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":54,"n":"Manychat","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"覆盖 Instagram、WhatsApp、TikTok 与 Messenger 的私信自动化工具","g":"+33%","p":"2%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":55,"n":"Scribe","s":"个人高频工作流与通用 Agent 办公","desc":"自动记录操作流程并转为分步指南的文档工具","g":"+8%","p":"7%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":56,"company":"Tavily","sector":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","description":"为 AI Agent 提供实时联网数据的搜索与网页提取 API","ramp_growth_str":"+136%","ramp_penetration_str":"1%","is_public":true,"listing_status":"已被上市公司收购 (2026-02 并入 NBIS)","listing_group":"A_MERGED","symbol":"NBIS (收购方)","exchange":"NASDAQ","market_cap":"收购价 ~$275M (母体NBIS ~$27.4B)","valuation":"参见 #89 Nebius","earnings_trend":"独立期未披露财报；2026年2月被Nebius以约$2.75亿现金(+对赌)收购，并入Nebius Agent基础设施与AI云板块。","receivables_cash_quality":"被Nebius现金收购后接入Nebius超$90亿现金储备与企业级云销售渠道。","stock_trend_summary":"对应二级市场载体为收购方 NBIS（近1年 -6.60%，26Q4TD -60.27%）。","gap_level":"并购载体传导Gap (随NBIS估值承压)","gap_analysis":"Tavily(+136%)印证AI Agent实时联网搜索刚需，但其在Nebius庞大GPU云盘子($30–34亿年收)中占比很小，目前完全受Nebius自身CapEx节奏主导。","core_problem":"并入重资产算力云后，纯软件API高毛利贡献在财报中短期被资本开支折旧掩盖。","bull_case":"为Nebius补齐“GPU算力+Agent实时检索API”全栈能力，提升客户粘性与高毛利软件附加值。","bear_case":"在OpenAI/Perplexity/Google内置搜索及Exa/Parallel等对手夹击下，独立搜索API议价能力面临长期挤压。","ret_1y_pct":-6.6,"ret_since_ipo_pct":null,"ann_volatility_pct":112.35,"max_drawdown_pct":-71.64,"drawdown_from_high_pct":-68.75,"last_price":93.71,"currency":"USD","q3_rev_usd_m":980.8,"rev_yoy_pct":571.0,"op_margin_pct":5.1,"ramp_pp_change":0.15,"quarterly_prices":{"2025Q4":{"start_ref":115.61,"end_close":83.7,"ret_pct":-27.6,"note":"vs_q_first_close"},"2026Q1":{"start_ref":83.7,"end_close":103.76,"ret_pct":23.96,"note":"qoq_close"},"2026Q2":{"start_ref":103.76,"end_close":276.17,"ret_pct":166.16,"note":"qoq_close"},"2026Q3":{"start_ref":276.17,"end_close":235.88,"ret_pct":-14.59,"note":"qoq_close"},"2026Q4TD":{"start_ref":235.88,"end_close":93.71,"ret_pct":-60.27,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":115.61},{"d":"2025-10-29","c":125.1},{"d":"2025-11-26","c":94.69},{"d":"2025-12-24","c":91.13},{"d":"2026-01-26","c":91.46},{"d":"2026-02-24","c":102.58},{"d":"2026-03-24","c":114.91},{"d":"2026-04-22","c":156.14},{"d":"2026-05-19","c":197.73},{"d":"2026-06-17","c":280.91},{"d":"2026-07-17","c":177.71},{"d":"2026-08-14","c":277.68},{"d":"2026-09-14","c":212.19},{"d":"2026-10-09","c":221.07},{"d":"2026-11-06","c":129.49},{"d":"2026-12-07","c":93.71}],"price_source":"nasdaq_api_daily"},{"r":57,"n":"Town","s":"个人高频工作流与通用 Agent 办公","desc":"为每位员工配备、横跨邮件、日历与聊天的个人助理","g":"+120%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":58,"company":"Baseten","sector":"算力、推理托管与 GPU 云","description":"面向开发者与企业的生产级 AI 模型托管与运行平台","ramp_growth_str":"+371%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-12 G轮融资$3B，估值高达$30B","valuation":"2026-12 G轮融资$3B，估值高达$30B","earnings_trend":"无公开财报；Ramp渗透1%(+371%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"一级估值冲至$30B，存在极高成长透支风险","core_problem":"$30B估值已超过多数上市中型软件/芯片公司，后续二级市场接盘空间。","bull_case":"企业级生产推理托管增速+371%，深得大型AI应用团队信赖。","bear_case":"一级估值高企与推理托管毛利率偏薄之间的张力。","quarterly_prices":null,"price_series":null},{"rank":59,"company":"ConductorOne","sector":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","description":"统一管控人员、服务与 AI Agent 系统权限的平台（官网现署 C1.ai）","ramp_growth_str":"+817%","ramp_penetration_str":"1%","is_public":true,"listing_status":"已被上市公司收购 (2026-10 宣布 / 11 交割并入 WDAY)","listing_group":"C","symbol":"WDAY (收购方)","exchange":"NASDAQ","market_cap":"~$40.5B–$46.9B (WDAY)","valuation":"Forward P/E ~13.2x–13.9x","earnings_trend":"WDAY FY27稳健双位数：Q1 $2.542B (+13.5%, 订阅+14.3%) → Q2 $2.649B (+12.8%, 订阅+13.9%) → Q3 $2.705B (+11.2%, 订阅+12.8%)；Non-GAAP Op Margin ~31.4%，AI ARR破$750M。","receivables_cash_quality":"12个月订阅积压(cRPO)超$9B且保持双位数增长，总收入保留率高达97%，回款质量与自由现金流极其稳健。","stock_trend_summary":"25Q4 -7.51% → 26Q1 -39.51% → 26Q2 -5.77% → 26Q3 +55.58% → 26Q4TD -10.12%；近1年-22.54% (现$171.19)。","gap_level":"显著估值错杀Gap (C1.ai +817% vs WDAY跌22.5%)","gap_analysis":"Workday于2026-10闪电收购Ramp高速黑马C1.ai(+817%)以守卫“企业人+AI Agent权限治理”，且自身AI ARR超$750M(贡献>25%新ACV)；但华尔街因“AI减少人头席位”的宏大空头叙事，将WDAY杀跌至13.5x Fwd P/E。","core_problem":"1) 市场长期担忧AI提升人效会压缩传统按人头(Per-seat)收费的HR SaaS天花板；2) 订阅增速由14%缓步降至12.8%，尚未证明Flex Credits能推动整体再加速。","bull_case":"13.5x Fwd P/E已计入极端悲观预期，97%留存率+31.4%营业利润率提供了极厚安全垫；整合C1.ai将Workday从“员工HR台账”升级为“人+Agent统一身份网关”，打开按Agent计费新空间。","bear_case":"若欧美白领岗位结构性缩编导致客户续约席位净扩张率(NRR)持续下滑，AI附加模块收入可能仅能勉强对冲主业减员拖累。","ret_1y_pct":-22.54,"ret_since_ipo_pct":null,"ann_volatility_pct":50.89,"max_drawdown_pct":-54.21,"drawdown_from_high_pct":-24.75,"last_price":171.19,"currency":"USD","q3_rev_usd_m":2705.0,"rev_yoy_pct":11.2,"op_margin_pct":31.4,"ramp_pp_change":0.89,"quarterly_prices":{"2025Q4":{"start_ref":232.21,"end_close":214.78,"ret_pct":-7.51,"note":"vs_q_first_close"},"2026Q1":{"start_ref":214.78,"end_close":129.92,"ret_pct":-39.51,"note":"qoq_close"},"2026Q2":{"start_ref":129.92,"end_close":122.42,"ret_pct":-5.77,"note":"qoq_close"},"2026Q3":{"start_ref":122.42,"end_close":190.46,"ret_pct":55.58,"note":"qoq_close"},"2026Q4TD":{"start_ref":190.46,"end_close":171.19,"ret_pct":-10.12,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":232.21},{"d":"2025-10-29","c":231.36},{"d":"2025-11-26","c":215.34},{"d":"2025-12-24","c":216.85},{"d":"2026-01-26","c":190.85},{"d":"2026-02-24","c":130.23},{"d":"2026-03-24","c":129.29},{"d":"2026-04-22","c":126.6},{"d":"2026-05-19","c":129.34},{"d":"2026-06-17","c":121.83},{"d":"2026-07-17","c":144.78},{"d":"2026-08-14","c":198.68},{"d":"2026-09-14","c":194.21},{"d":"2026-10-09","c":186.59},{"d":"2026-11-06","c":192.9},{"d":"2026-12-07","c":171.19}],"price_source":"nasdaq_api_daily"},{"r":60,"n":"SMTP2GO","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"面向企业的邮件投递与送达追踪服务","g":"+73%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":61,"n":"Profound","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"监测品牌在 ChatGPT、Perplexity 等 AI 搜索答案中曝光表现的工具","g":"+107%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":62,"n":"Attio","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"用于追踪商机、客户与销售管线的新一代 CRM 软件","g":"+29%","p":"2%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":63,"n":"Exa","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"专为 AI 应用检索全网内容打造的搜索引擎与 API","g":"+110%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":64,"n":"Parallel","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"让 AI Agent 高速读取全网信息的搜索与数据提取 API","g":"+489%","p":"1%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"rank":65,"company":"WorkOS","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"为软件接入单点登录、目录同步与用户管理的 API 套件","ramp_growth_str":"+67%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-03达到$2B估值独角兽","valuation":"2026-03达到$2B估值独角兽","earnings_trend":"无公开财报；Ramp渗透1%(+67%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"企业级SSO与Agent身份基础设施","core_problem":"客户达到超大规模后自研Auth或与Workday/Okta生态冲突。","bull_case":"把SSO/目录同步做成开发者即插即用API，Vibe Coding时代标配。","bear_case":"Clerk、Auth0及大厂IAM的持续挤压。","quarterly_prices":null,"price_series":null},{"rank":66,"company":"Clay","sector":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","description":"聚合销售营销数据并自动执行获客工作流的 GTM 平台","ramp_growth_str":"+10%","ramp_penetration_str":"5%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-09融资后估值达$7.1B","valuation":"2026-09融资后估值达$7.1B","earnings_trend":"无公开财报；Ramp渗透5%(+10%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"GTM自动化龙头但增速放缓至+10%","core_problem":"$7.1B高估值下若新客户渗透放缓(+10%)，需靠存量ARPU撑高增长。","bull_case":"聚合全网数据源+AI外呼工作流，5%企业渗透已成增长团队标配。","bear_case":"Apollo.io、HubSpot原生AI功能整合带来的替代竞争。","quarterly_prices":null,"price_series":null},{"r":67,"n":"Daytona","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"让 AI 生成代码在隔离环境中安全运行的云端沙盒","g":"+860%","p":"0–0.5%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":68,"n":"Ashby","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"融合候选人追踪、寻访、排期与招聘分析的一体化招聘软件","g":"+16%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":69,"n":"Conductor","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"帮营销团队创作内容并追踪搜索与 AI 可见度的平台","g":"+571%","p":"0–0.5%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":70,"n":"incident.io","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"帮工程团队排查、响应并预防线上故障的事故管理平台","g":"+63%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":71,"n":"Mobbin","s":"个人高频工作流与通用 Agent 办公","desc":"面向设计师的真实移动端与网页应用截图检索库","g":"+13%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":72,"n":"Screen Studio","s":"个人高频工作流与通用 Agent 办公","desc":"自动添加缩放、光标动效与构图的 Mac 录屏软件","g":"+16%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":73,"n":"Turbopuffer","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"依托低成本对象存储运行的向量与文本检索引擎","g":"+173%","p":"1%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":74,"n":"Retell AI","s":"多模态创意生成与音视频生产","desc":"构建并运行能接打电话的 AI 语音外呼与客服 Agent 平台","g":"+70%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":75,"company":"Bluebeam","sector":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","description":"面向建筑与工程设计行业的 PDF 标注协作软件","ramp_growth_str":"+12%","ramp_penetration_str":"3%","is_public":true,"listing_status":"母公司上市 (ETR 德股)","listing_group":"C","symbol":"NEM.DE","exchange":"Xetra (Frankfurt)","market_cap":"~€6.2B–€6.5B (~$6.9B)","valuation":"Forward P/E ~20x–24x / P/S ~4.7x","earnings_trend":"Q1 €313.1M (+10.7%报表 / +17.0%恒定汇率, EBITDA 31.4%) → Q2 €327.7M (+13.0%, ARR €1.25B +17.4%) → Q3 €371.1M (+26.6%含HCSS并表, 有机+13.7%, EBITDA 31.2%, ARR破€1.46B +35%+)。","receivables_cash_quality":"订阅与SaaS占比升至95%，多年度SaaS合同令营运资金与回款稳健；但HCSS大额并购带来PPA摊销与融资成本，导致Q3股东净利同比下降16%至€46.6M。","stock_trend_summary":"26Q1 ~-24.1% (€90.30→€68.57) → 26Q2 -22.6% (€53.10) → 26Q3 +17.3% (€62.30) → 26Q4TD -12.6% (€54.45)；近1年累计下跌约-41.5%。","gap_level":"显著背离Gap (集团ARR +35% vs 股价-41.5%)","gap_analysis":"Bluebeam渗透率3%(+12%)且推出Bluebeam Max Agent套件，带动集团ARR与营收双位数稳健增长；股价却因欧洲软件估值回调及HCSS并购折旧压制表观净利而大跌41.5%。","core_problem":"1) 大额并购HCSS带来的摊销与杠杆整合期压制GAAP净利增长；2) Design板块订阅制转型节奏与欧美商业地产/建筑景气度波动。","bull_case":"95%高粘性订阅收入与超31% EBITDA利润率筑底；Bluebeam在北美施工协作领域具绝对垄断地位，HCSS协同效应释放后现金流将快速去杠杆。","bear_case":"20–24x Fwd P/E在欧洲工业软件中仍不算便宜；若欧美基建与地产投资放缓，有机增速(13.7%)面临进一步回落风险。","ret_1y_pct":-41.5,"ret_since_ipo_pct":null,"ann_volatility_pct":null,"max_drawdown_pct":null,"drawdown_from_high_pct":-42.9,"last_price":54.45,"currency":"EUR","q3_rev_usd_m":371.1,"rev_yoy_pct":27.0,"op_margin_pct":31.2,"ramp_pp_change":0.32,"quarterly_prices":{"2025Q4":null,"2026Q1":{"start_ref":90.3,"end_close":68.57,"ret_pct":-24.06,"note":"web_node_q1"},"2026Q2":{"start_ref":68.57,"end_close":53.1,"ret_pct":-22.56,"note":"web_node_q2"},"2026Q3":{"start_ref":53.1,"end_close":62.3,"ret_pct":17.33,"note":"web_node_q3"},"2026Q4TD":{"start_ref":62.3,"end_close":54.45,"ret_pct":-12.6,"note":"web_node_q4"}},"price_series":[{"d":"2025-12-31","c":90.3},{"d":"2026-03-31","c":68.57},{"d":"2026-06-30","c":53.1},{"d":"2026-09-30","c":62.3},{"d":"2026-12-08","c":54.45}],"price_source":"web_quarterly_nodes"},{"r":76,"n":"Instantly","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"整合线索库、邮箱预热与自动外发的冷启动邮件平台","g":"+13%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":77,"company":"Temporal Technologies","sector":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","description":"支持从精确断点恢复执行的开源后端工作流引擎","ramp_growth_str":"+53%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-09 E轮估值达$12.55B","valuation":"2026-09 E轮估值达$12.55B","earnings_trend":"无公开财报；Ramp渗透1%(+53%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"长周期Agent后台状态恢复引擎","core_problem":"开源自托管占比高，向云托管商业化转换的节奏。","bull_case":"长运行AI Agent必须依赖断点续跑，基础设施刚需度极高。","bear_case":"$12.55B估值下需要证明商业云收入的持续翻倍能力。","quarterly_prices":null,"price_series":null},{"rank":78,"company":"Aikido Security","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"自动扫描代码、云端与运行时漏洞并修复的安全平台","ramp_growth_str":"+150%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-12 C轮估值达$4.0B","valuation":"2026-12 C轮估值达$4.0B","earnings_trend":"无公开财报；Ramp渗透1%(+150%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"AI代码激增催生自动化安全扫描黑马","core_problem":"与Snyk、Wiz、Tenable等安全巨头的正面竞争。","bull_case":"AI生成代码漏洞激增，全自动代码+运行时修复切中痛点(+150%)。","bear_case":"一级$4B估值已隐含极高增长预期。","quarterly_prices":null,"price_series":null},{"rank":79,"company":"LiveKit","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"用于构建实时语音、视频与 AI Agent 应用的开源工具包与云服务","ramp_growth_str":"+97%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026-01 C轮估值$1.0B","valuation":"2026-01 C轮估值$1.0B","earnings_trend":"无公开财报；Ramp渗透1%(+97%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"实时音视频与语音Agent底层传输标准","core_problem":"底层传输WebRTC能力偏基础设施，向高毛利应用层延伸难度。","bull_case":"OpenAI Realtime及众多语音Agent首选实时音频管道(+97%)。","bear_case":"Twilio等老牌通信巨头补齐语音AI协议后的生态回防。","quarterly_prices":null,"price_series":null},{"r":80,"n":"Vast.ai","s":"算力、推理托管与 GPU 云","desc":"按供需实时定价的 GPU 算力租赁与托管交易市场","g":"+138%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":81,"n":"Nooks","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"帮销售代表拓客、拨号与推进商机的 AI 销售 Agent 与工具","g":"+80%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":82,"n":"Cal.com","s":"个人高频工作流与通用 Agent 办公","desc":"开源日程预约软件，方便个人与企业对外开放时间槽","g":"+37%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":83,"n":"Sanity","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"为网站、应用与 AI Agent 存储结构化内容的现代 CMS 平台","g":"+37%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":84,"n":"DeepInfra","s":"算力、推理托管与 GPU 云","desc":"把 AI 模型封装在 API 之后、免运维 GPU 的推理托管平台","g":"+207%","p":"0–0.5%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"rank":85,"company":"Kling AI","sector":"多模态创意生成与音视频生产","description":"快手旗下通过文字与图像提示词生成视频的可灵 AI 服务","ramp_growth_str":"+27%","ramp_penetration_str":"1%","is_public":true,"listing_status":"母公司上市 (HKEX 港股)","listing_group":"C","symbol":"1024.HK","exchange":"HKEX","market_cap":"~HK$89B–90B (~$11.3B)","valuation":"P/E ~4.3x–7.6x (母公司总市值低于可灵独立估值)","earnings_trend":"主业走弱：Q1 RMB 33.72B (+3.4%, 净利-27%) → Q2 RMB 35.54B (+1.4%, 净利-36.1%) → Q3 RMB 31.6B (-11.2% YoY, Adj净利RMB 790M暴跌-84%)；可灵AI 26H1收入超15亿RMB (+200%+), ARR ~$500M。","receivables_cash_quality":"4.12亿DAU基本盘仍在，贸易应收随电商季节波动且账上净现金稳健；但AI研发费用同比激增+40%及算力折旧导致毛利率与净利润大幅失血。","stock_trend_summary":"25年12月 ~HK$63.20 → 26Q1 HK$44.74 (-29.2%) → 26Q2 HK$41.60 (-7.0%) → 26Q3 HK$30.94 (-25.6%) → 26Q4TD HK$20.76 (-32.9%)；近1年累计暴跌约-69.5%。","gap_level":"全榜最极端SOTP倒挂Gap (可灵估值$15–18B > 母公司$11.3B)","gap_analysis":"可灵AI跻身美国企业真实刷卡百强(#85, +27%)且独立分拆融资估值达$150–180亿美元；但母公司受国内电商内卷与广告下滑(-11.2%)及AI烧钱拖累，总市值跌至约$113亿美元，市场对主业给出了负估值。","core_problem":"1) 核心线上营销/电商业务在抖音等竞争与宏观消费疲软下罕见负增长(-11.2%)；2) 可灵高速扩张需要巨额GPU算力，短期持续吞噬母体80%+净利润。","bull_case":"罕见SOTP价值倒挂：按可灵$15–18B融资估值算，买快手相当于“折价买可灵并免费获赠4亿DAU主业与净现金”；管理层已启动租赁算力与控费措施。","bear_case":"若主业广告与电商继续萎缩导致长期失血，同时视频生成赛道遭遇ByteDance即梦/Seedance及海外Sora/Runway/Higgsfield价格战，可灵独立估值与母体利润可能双双缩水。","ret_1y_pct":-69.5,"ret_since_ipo_pct":null,"ann_volatility_pct":null,"max_drawdown_pct":null,"drawdown_from_high_pct":-75.63,"last_price":20.76,"currency":"HKD","q3_rev_usd_m":4400.0,"rev_yoy_pct":-11.2,"op_margin_pct":2.5,"ramp_pp_change":0.21,"quarterly_prices":{"2025Q4":null,"2026Q1":{"start_ref":63.2,"end_close":44.74,"ret_pct":-29.21,"note":"web_node_q1"},"2026Q2":{"start_ref":44.74,"end_close":41.6,"ret_pct":-7.02,"note":"web_node_q2"},"2026Q3":{"start_ref":41.6,"end_close":30.94,"ret_pct":-25.63,"note":"web_node_q3"},"2026Q4TD":{"start_ref":30.94,"end_close":20.76,"ret_pct":-32.9,"note":"web_node_q4"}},"price_series":[{"d":"2025-12-31","c":63.2},{"d":"2026-03-31","c":44.74},{"d":"2026-06-30","c":41.6},{"d":"2026-09-30","c":30.94},{"d":"2026-12-08","c":20.76}],"price_source":"web_quarterly_nodes"},{"r":86,"n":"Rillet","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"面向 SaaS 公司、实现自动化月末结账与实时账务的财务 ERP","g":"+145%","p":"0–0.5%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":87,"n":"Bitwarden","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"面向个人与企业的开源密码与密钥管理工具","g":"+10%","p":"3%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":88,"n":"Clerk","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"面向网页与移动开发者的身份认证与用户管理服务","g":"+25%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":89,"company":"Nebius","sector":"算力、推理托管与 GPU 云","description":"出租 GPU 算力及模型训练与推理工具链的 AI 云服务商","ramp_growth_str":"+147%","ramp_penetration_str":"0–0.5%","is_public":true,"listing_status":"已上市 (NASDAQ)","listing_group":"A","symbol":"NBIS","exchange":"NASDAQ","market_cap":"~$25B–$29.8B","valuation":"Forward EV/Sales ~3.8x","earnings_trend":"爆发式增长：Q1 $399.0M (+684% YoY) → Q2 $582.3M (+454%) → Q3 $980.8M (+571%，含$325M非经常合作收益，纯AI云$648.7M)；ARR达$6.4B，2027指引$12–13B。","receivables_cash_quality":"在手RPO高达$38.7B，Q1曾因大客户预付款录得$2.26B经营现金流及超$9B现金储备，AI云Adj EBITDA利润率达53.2%(集团47.5%)；但2026 CapEx上调至$27B、2027高达$40–45B引发巨额融资缺口担忧，且新泽西机房供电延期推迟部分ARR确认。","stock_trend_summary":"25Q4 -27.60% → 26Q1 +23.96% → 26Q2 +166.16% (高点$299.86) → 26Q3 -14.59% → 26Q4TD -60.27%；近1年-6.60% (现$93.71，距高点-68.75%)。","gap_level":"极端情绪逆转Gap (营收+571% vs Q4暴跌60%)","gap_analysis":"基本面RPO $387亿且收购#56 Tavily，2027年营收指引高达$120–130亿；但Q4单季暴跌60%，因为市场从追捧“订单总量”转向恐慌“$400–450亿CapEx从哪融钱、是否大比例稀释股权及电力交付风险”。","core_problem":"1) 2027年$40–45B资本开支与当前$27B市值之间的融资杠杆张力；2) 第三方数据中心供电延期(新泽西节点推迟至2027年2月)暴露基建供应链瓶颈。","bull_case":"Forward EV/Sales已压至~3.8x(按2027 $12–13B指引仅~2x+)，$38.7B RPO与Meta等大单锁定可见度，且2027 Q4目标税前盈亏平衡，属“高赔率基建错杀”。","bear_case":"若信贷环境收紧或被迫在低位增发/发可转债筹措$400亿CapEx，普通股股东权益将被严重稀释；一旦电力/GPU交付再延期，高固定折旧将冲击利润表。","ret_1y_pct":-6.6,"ret_since_ipo_pct":null,"ann_volatility_pct":112.35,"max_drawdown_pct":-71.64,"drawdown_from_high_pct":-68.75,"last_price":93.71,"currency":"USD","q3_rev_usd_m":980.8,"rev_yoy_pct":571.0,"op_margin_pct":5.1,"ramp_pp_change":0.15,"quarterly_prices":{"2025Q4":{"start_ref":115.61,"end_close":83.7,"ret_pct":-27.6,"note":"vs_q_first_close"},"2026Q1":{"start_ref":83.7,"end_close":103.76,"ret_pct":23.96,"note":"qoq_close"},"2026Q2":{"start_ref":103.76,"end_close":276.17,"ret_pct":166.16,"note":"qoq_close"},"2026Q3":{"start_ref":276.17,"end_close":235.88,"ret_pct":-14.59,"note":"qoq_close"},"2026Q4TD":{"start_ref":235.88,"end_close":93.71,"ret_pct":-60.27,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":115.61},{"d":"2025-10-29","c":125.1},{"d":"2025-11-26","c":94.69},{"d":"2025-12-24","c":91.13},{"d":"2026-01-26","c":91.46},{"d":"2026-02-24","c":102.58},{"d":"2026-03-24","c":114.91},{"d":"2026-04-22","c":156.14},{"d":"2026-05-19","c":197.73},{"d":"2026-06-17","c":280.91},{"d":"2026-07-17","c":177.71},{"d":"2026-08-14","c":277.68},{"d":"2026-09-14","c":212.19},{"d":"2026-10-09","c":221.07},{"d":"2026-11-06","c":129.49},{"d":"2026-12-07","c":93.71}],"price_source":"nasdaq_api_daily"},{"rank":90,"company":"DigitalOcean","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"提供云服务器、托管数据库与 AI 基建的开发者云厂商","ramp_growth_str":"+5%","ramp_penetration_str":"6%","is_public":true,"listing_status":"已上市 (NYSE)","listing_group":"A","symbol":"DOCN","exchange":"NYSE","market_cap":"~$9.0B–$9.8B","valuation":"EV/Sales ~8.9x–10.0x","earnings_trend":"连续5季加速：Q1 $258M (+22% YoY) → Q2 $281M (+29%, AI ARR +212%) → Q3 $321.2M (+40%, AI ARR $376M +288% YoY)，Q4指引+44–45%，2027目标+60%+。","receivables_cash_quality":"RPO暴涨12倍至Q2 $894M(标志从纯月付SMB迈向多年期大单)，$1M+大客户ARR同比+273%；Q3经调整FCF利润率高达41%(Adj EBITDA 45%)，且Q1发股融资$8.88亿清偿高息定期贷款优化负债表。","stock_trend_summary":"25Q4 +34.15% → 26Q1 +78.26% → 26Q2 +83.06% (高点$187.50) → 26Q3 -15.05% → 26Q4TD -43.05%；近1年仍+53.49% (现$75.96，距高点-59.49%)。","gap_level":"反向信号Gap (Ramp渗透仅+5%但大客户营收+40%加速)","gap_analysis":"Ramp仅反映公司数量广度(+5%)，严重低估了DOCN单客ARPU飙升与$1M+大单爆发；Q4随算力板块回撤43%后，当前回调反而为2027年+60%+高增预期提供了更好买点。","core_problem":"1) Q3因可转债诱导转换产生$5,700万一次性非经营亏损拉低GAAP净利；2) GPU托管与主机租约承诺上升，市场担心中小型云商长期面临价格战。","bull_case":"卡位高粘性AI推理与Agent运行(90% AI客户同步购买核心云基础组件)，41%经调整FCF利润率+60%明年增长底线，资产负债表轻装上阵。","bear_case":"约9–10x EV/Sales仍高于传统托管云，若明年算力供给过剩引发推理降价潮，或共置机房交付不及预期，高增长预期将被下修。","ret_1y_pct":53.49,"ret_since_ipo_pct":null,"ann_volatility_pct":87.27,"max_drawdown_pct":-63.18,"drawdown_from_high_pct":-59.49,"last_price":75.96,"currency":"USD","q3_rev_usd_m":321.2,"rev_yoy_pct":40.0,"op_margin_pct":23.0,"ramp_pp_change":0.29,"quarterly_prices":{"2025Q4":{"start_ref":35.87,"end_close":48.12,"ret_pct":34.15,"note":"vs_q_first_close"},"2026Q1":{"start_ref":48.12,"end_close":85.78,"ret_pct":78.26,"note":"qoq_close"},"2026Q2":{"start_ref":85.78,"end_close":157.03,"ret_pct":83.06,"note":"qoq_close"},"2026Q3":{"start_ref":157.03,"end_close":133.39,"ret_pct":-15.05,"note":"qoq_close"},"2026Q4TD":{"start_ref":133.39,"end_close":75.96,"ret_pct":-43.05,"note":"qoq_close"}},"price_series":[{"d":"2025-10-01","c":35.87},{"d":"2025-10-29","c":39.6},{"d":"2025-11-26","c":45.13},{"d":"2025-12-24","c":49.17},{"d":"2026-01-26","c":58.94},{"d":"2026-02-24","c":62.74},{"d":"2026-03-24","c":84.92},{"d":"2026-04-22","c":95.52},{"d":"2026-05-19","c":150.02},{"d":"2026-06-17","c":177.81},{"d":"2026-07-17","c":118.91},{"d":"2026-08-14","c":129.92},{"d":"2026-09-14","c":120.21},{"d":"2026-10-09","c":134.82},{"d":"2026-11-06","c":72.48},{"d":"2026-12-07","c":75.96}],"price_source":"nasdaq_api_daily"},{"rank":91,"company":"NinjaOne","sector":"AI 时代全栈研发、部署、数据库与 DevSecOps","description":"让 IT 团队在一个后台统一管理、自动化运维与保护公司设备的软件","ramp_growth_str":"+29%","ramp_penetration_str":"1%","is_public":false,"listing_status":"未上市 (私营独角兽)","listing_group":"PRIVATE_UNICORN","symbol":"-","exchange":"Private","market_cap":"2026二级市场老股交易估值达$12.3B","valuation":"2026二级市场老股交易估值达$12.3B","earnings_trend":"无公开财报；Ramp渗透1%(+29%)。","receivables_cash_quality":"未公开披露 (私营公司)","stock_trend_summary":"未上市 (无二级市场股价)","gap_level":"一级市场信号/估值对照","gap_analysis":"IT运维与终端安全常青树，估值$12.3B","core_problem":"创始人控股保持私有，短期无明确上市时间表。","bull_case":"替换传统笨重IT管理软件，现金流与企业粘性极佳。","bear_case":"SMB市场IT预算波动与CrowdStrike/微软Intune整合竞争。","quarterly_prices":null,"price_series":null},{"r":92,"n":"OptiSigns","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"将电视与屏幕变为客户及员工信息看板的数字标牌软件","g":"+24%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":93,"n":"Sendblue","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"让企业与开发者用真实 iMessage 做销售触达与 Agent 通信的平台","g":"+300%","p":"0–0.5%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":94,"n":"Upstash","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"按量计费的无服务器数据平台，含 Redis、向量库、消息队列与工作流","g":"+90%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"rank":95,"company":"WeTransfer","sector":"个人高频工作流与通用 Agent 办公","description":"通过链接或邮件快速发送大文件的文件传输服务","ramp_growth_str":"+11%","ramp_penetration_str":"3%","is_public":true,"listing_status":"母公司上市 (2026-07-01 IPO: BSP)","listing_group":"B","symbol":"BSP (母公司)","exchange":"NASDAQ","market_cap":"~$25.7B–$28.0B","valuation":"2026E P/S ~8.3x (Q3年化~$3.1B)","earnings_trend":"Q3 2026营收$780M (+125% YoY，主要受Airtable等大型并购并表驱动)，Adj营业利润$424M (54.4%高利润率)；2026全年指引$3.07–3.09B(含Miro/Mailchimp协议备考近$4B)。","receivables_cash_quality":"旗下消费与SMB订阅软件 cash conversion 极高(EBITDA利润率约31–45%)；但激进并购模式导致账面净债务约$4B(净杠杆约2x–4x)，高度依赖债权融资能力。","stock_trend_summary":"2026-07-01 IPO发行价$29.00 → 26Q3 +14.90% → 26Q4TD +27.07%；现$42.34 (较发行价+46.00%，52W区间$30.11–$59.50)。","gap_level":"结构纯度Gap (WeTransfer仅是拼图之一)","gap_analysis":"WeTransfer在Ramp稳步+11%(渗透3%)印证了Bending Spoons收购后的提价变现能力，但BSP股价走势几乎完全取决于其大型SaaS并购(Airtable/Miro/Mailchimp)节奏与去杠杆效率。","core_problem":"1) $4B净债务及连续吞并大型资产的整合复杂度；2) 市场担忧其“提价+降本”模式对Airtable/Miro等协作软件长期产品生态的透支。","bull_case":"获伯克希尔等顶级机构背书，拥有全球顶级的软件并购整合与现金流榨取机器(Adj营业利润率超54%)，在SaaS估值低谷期低价扫货具备强反周期红利。","bear_case":"高杠杆串联并购一旦遭遇信贷市场收紧或某起百亿级并购整合失速，将迅速反噬高溢价估值。","ret_1y_pct":null,"ret_since_ipo_pct":46.0,"ann_volatility_pct":101.03,"max_drawdown_pct":-40.06,"drawdown_from_high_pct":-28.84,"last_price":42.34,"currency":"USD","q3_rev_usd_m":780.0,"rev_yoy_pct":125.0,"op_margin_pct":54.4,"ramp_pp_change":0.3,"quarterly_prices":{"2025Q4":null,"2026Q1":null,"2026Q2":null,"2026Q3":{"start_ref":29.0,"end_close":33.32,"ret_pct":14.9,"note":"vs_ipo_offer"},"2026Q4TD":{"start_ref":33.32,"end_close":42.34,"ret_pct":27.07,"note":"qoq_close"}},"price_series":[{"d":"2026-07-01","c":40.5},{"d":"2026-07-13","c":31.78},{"d":"2026-07-23","c":33.35},{"d":"2026-08-03","c":36.22},{"d":"2026-08-12","c":48.98},{"d":"2026-08-24","c":41.18},{"d":"2026-09-02","c":40.87},{"d":"2026-09-14","c":41.05},{"d":"2026-09-24","c":32.8},{"d":"2026-10-05","c":32.12},{"d":"2026-10-14","c":53.46},{"d":"2026-10-26","c":46.63},{"d":"2026-11-04","c":46.58},{"d":"2026-11-13","c":41.08},{"d":"2026-11-25","c":46.29},{"d":"2026-12-07","c":42.34}],"price_source":"nasdaq_api_daily"},{"r":96,"n":"Scrape.do","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"自动处理代理池与验证码、采集公开网站数据的爬虫 API","g":"+520%","p":"0–0.5%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":97,"n":"Stedi","s":"AI 驱动的增长、营销、招聘与垂直业务 SaaS","desc":"API 优先的医疗理赔清算网关，覆盖资格校验、理赔与参保对接","g":"+153%","p":"0–0.5%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":98,"n":"Superwhisper","s":"个人高频工作流与通用 Agent 办公","desc":"支持 Mac、Windows 与手机端全应用语音转文字的听写工具","g":"+37%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"},{"r":99,"n":"E2B","s":"Agent 运行底座：沙盒、网页检索、工作流与权限治理","desc":"让 AI Agent 安全运行代码的开源云端沙盒","g":"+208%","p":"0–0.5%","grp":"SME","gap":"小基数极速爆发信号 (早期工具/Agent基础设施起量，需观察1%渗透率后的企业级复购留存)"},{"r":100,"n":"PlanetScale","s":"AI 时代全栈研发、部署、数据库与 DevSecOps","desc":"面向规模化扩展的 MySQL 与 Postgres 云数据库平台","g":"+68%","p":"1%","grp":"SME","gap":"稳健渗透信号 (已具备一定企业付费基础，需跟踪是否具备向大型团队ARPU扩张能力)"}];
+  </script>
+
+  <script>
+    const COMPANIES = [...PART1, ...PART2].map(item => {
+      if (item.grp === "SME") {
+        return {
+          rank: item.r,
+          company: item.n,
+          sector: item.s,
+          description: item.desc || "",
+          ramp_growth_str: item.g,
+          ramp_penetration_str: item.p,
+          is_public: false,
+          listing_status: "未上市 (私营)",
+          listing_group: "PRIVATE_SME",
+          symbol: "-",
+          exchange: "Private",
+          market_cap: "未公开披露",
+          valuation: "未公开披露",
+          earnings_trend: "私营未披露财报；仅可见Ramp企业消费端渗透与增速。",
+          receivables_cash_quality: "未公开披露 (私营公司)",
+          stock_trend_summary: "未上市 (无二级市场股价)",
+          gap_level: "待验证 (私营未披露)",
+          gap_analysis: item.gap,
+          core_problem: "1) 刷卡试用阶段能否转化为企业级年度大单；2) 在AI模型/大厂功能不断下沉吞并单点插件下的独立生存空间。",
+          bull_case: `在「${item.s}」切中美国企业真实付费痛点，凭借Ramp ${item.p} 渗透与 ${item.g} 增速跑通Bottom-up PLG。`,
+          bear_case: "缺乏公开财务与留存数据校验，早期PLG高增长存在尝鲜流失与大模型原生功能替代风险。",
+          quarterly_prices: null,
+          price_series: null
+        };
+      }
+      return item;
+    });
+
+    const PUBLIC_ITEMS = COMPANIES.filter(c => c.is_public);
+    const UNICORN_ITEMS = COMPANIES.filter(c => c.listing_group === "PRIVATE_UNICORN");
+
+    // Exact 9-page layout matching Ramp's 9-page PDF: Page 1 has 7 (#1-#7), Pages 2-8 have 12 each, Page 9 has 9 (#92-#100)
+    const PDF_PAGE_SIZES = [7, 12, 12, 12, 12, 12, 12, 12, 9];
+    const SECTOR_COLORS = {
+      "前沿大模型与通用推理底座": ["#315bb1", "FM"],
+      "算力、推理托管与 GPU 云": ["#4e81b8", "GP"],
+      "Agent 运行底座：沙盒、网页检索、工作流与权限治理": ["#47adc6", "AG"],
+      "AI 时代全栈研发、部署、数据库与 DevSecOps": ["#3c8cff", "DV"],
+      "个人高频工作流与通用 Agent 办公": ["#89bcfd", "WK"],
+      "多模态创意生成与音视频生产": ["#92ced8", "MM"],
+      "AI 驱动的增长、营销、招聘与垂直业务 SaaS": ["#666666", "GT"],
+    };
+
+    let pdfMode = "pdf"; // "pdf" | "stream" | "table"
+    let currentPdfPage = 1; // 1..9
+    const expandedRanks = new Set([1, 9, 29, 46, 59, 85, 89]); // Pre-expand none or keep compact by default? Better keep closed by default so it looks crisp like PDF, user clicks to expand!
+    expandedRanks.clear();
+
+    function renderZeroGridSpark(series, w = 130, h = 28) {
+      if (!series || series.length < 2) return "";
+      const vals = series.map(p => p.c);
+      const minV = Math.min(...vals), maxV = Math.max(...vals);
+      const span = (maxV - minV) || 1;
+      const P = 3;
+      const pts = series.map((p, i) => {
+        const x = P + (i / (series.length - 1)) * (w - 2 * P);
+        const y = h - P - ((p.c - minV) / span) * (h - 2 * P);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      const isUp = vals[vals.length - 1] >= vals[0];
+      const stroke = isUp ? "var(--taste-pos)" : "var(--taste-neg)";
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="vertical-align:middle;background:var(--taste-ground);border:1px solid var(--taste-surface-alt);border-radius:2px;"><polyline fill="none" stroke="${stroke}" stroke-width="1.6" points="${pts}" /></svg>`;
+    }
+
+    function renderFullZeroGridLine(series) {
+      if (!series || series.length < 2) return `<div style="font-size:12px;color:var(--taste-ink-soft);">暂无逐日行情序列</div>`;
+      const vals = series.map(p => p.c);
+      const minV = Math.min(...vals), maxV = Math.max(...vals);
+      const span = (maxV - minV) || 1;
+      const meanV = vals.reduce((a, b) => a + b, 0) / vals.length;
+      const W = 420, H = 108, PL = 12, PR = 12, PT = 22, PB = 22;
+      const PW = W - PL - PR, PH = H - PT - PB;
+      const sx = i => PL + (i / (series.length - 1)) * PW;
+      const sy = v => PT + PH - ((v - minV) / span) * PH;
+      const pts = series.map((p, i) => `${sx(i).toFixed(1)},${sy(p.c).toFixed(1)}`).join(" ");
+      const meanY = sy(meanV).toFixed(1);
+      const isUp = vals[vals.length - 1] >= vals[0];
+      const lineCol = isUp ? "#315bb1" : "#47adc6";
+      const endCol = isUp ? "#00b050" : "#c00000";
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;background:var(--taste-ground);border:1px solid var(--taste-surface-alt);border-radius:2px;">
+          <line x1="${PL}" y1="${H - PB}" x2="${W - PR}" y2="${H - PB}" stroke="#cccccc" stroke-width="1" />
+          <line x1="${PL}" y1="${meanY}" x2="${W - PR}" y2="${meanY}" stroke="#315bb1" stroke-width="1" stroke-dasharray="4 3" />
+          <rect x="${W - PR - 64}" y="${Math.max(4, Number(meanY) - 10)}" width="62" height="17" fill="#ffffff" stroke="#4e81b8" stroke-width="1" rx="1" />
+          <text x="${W - PR - 33}" y="${Math.max(15, Number(meanY) + 2)}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10.5" fill="#315bb1">Ø ${meanV.toFixed(1)}</text>
+          <polyline fill="none" stroke="${lineCol}" stroke-width="2" points="${pts}" />
+          <circle cx="${sx(0)}" cy="${sy(vals[0])}" r="3" fill="#ffffff" stroke="${lineCol}" stroke-width="1.8" />
+          <circle cx="${sx(series.length - 1)}" cy="${sy(vals[vals.length - 1])}" r="3.5" fill="#ffffff" stroke="${endCol}" stroke-width="2" />
+          <text x="${PL}" y="14" font-family="Arial,sans-serif" font-size="11" fill="#666666">${series[0].d}: ${vals[0]}</text>
+          <text x="${W - PR}" y="14" text-anchor="end" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="${endCol}">${series[series.length - 1].d}: ${vals[vals.length - 1]}</text>
+        </svg>
+      `;
+    }
+
+    function quarterPills(qMap) {
+      if (!qMap) return "";
+      return ["2025Q4", "2026Q1", "2026Q2", "2026Q3", "2026Q4TD"].map(k => {
+        const obj = qMap[k];
+        if (!obj) return `<span class="q-pill">${k}: N/A</span>`;
+        const v = obj.ret_pct;
+        const cls = v >= 0 ? "pos" : "neg";
+        return `<span class="q-pill">${k}: <strong class="${cls}">${v >= 0 ? "+" : ""}${v}%</strong></span>`;
+      }).join("");
+    }
+
+    function getPerfHtml(c) {
+      if (c.ret_1y_pct !== null && c.ret_1y_pct !== undefined) {
+        const v = c.ret_1y_pct;
+        return `<span class="delta-badge ${v >= 0 ? 'pos' : 'neg'}">${v >= 0 ? '▲' : '▼'} 1Y ${v >= 0 ? '+' : ''}${v}%</span>`;
+      }
+      if (c.ret_since_ipo_pct !== null && c.ret_since_ipo_pct !== undefined) {
+        const v = c.ret_since_ipo_pct;
+        return `<span class="delta-badge ${v >= 0 ? 'pos' : 'neg'}">${v >= 0 ? '▲' : '▼'} IPO ${v >= 0 ? '+' : ''}${v}%</span>`;
+      }
+      return "";
+    }
+
+    function getGapBadge(c) {
+      const g = c.gap_level || "";
+      if (g.includes("极端") || g.includes("显著")) return `<span class="delta-badge gap">${g}</span>`;
+      if (g.includes("无显著")) return `<span class="delta-badge ok">${g}</span>`;
+      return `<span class="delta-badge mid">${g}</span>`;
+    }
+
+    function renderPdfRowCard(c) {
+      const [secCol, secCode] = SECTOR_COLORS[c.sector] || ["#4e81b8", "SW"];
+      const tierCls = (c.listing_group === "A" || c.listing_group === "B" || c.listing_group === "A_MERGED")
+        ? "tier-direct"
+        : (c.listing_group === "C" ? "tier-parent" : (c.listing_group === "PRIVATE_UNICORN" ? "tier-unicorn" : ""));
+      let tagHtml = `<span class="ticker-tag sme">私营未上市</span>`;
+      if (c.is_public) {
+        const tCls = c.listing_group === "C" ? "parent" : "";
+        tagHtml = `<span class="ticker-tag ${tCls}">${c.exchange}: ${c.symbol}</span>`;
+      } else if (c.listing_group === "PRIVATE_UNICORN") {
+        tagHtml = `<span class="ticker-tag unicorn">${c.listing_status}</span>`;
+      }
+
+      const isOpen = expandedRanks.has(c.rank);
+      let extStripHtml = "";
+      if (c.is_public) {
+        extStripHtml = `
+          <div class="ext-strip">
+            <div class="ext-items">
+              <span class="ext-kv"><span class="k">财报:</span><strong>${c.rev_yoy_pct !== null && c.rev_yoy_pct !== undefined ? (c.rev_yoy_pct >= 0 ? '+' : '') + c.rev_yoy_pct + '% YoY' : '并入母体'}</strong></span>
+              <span class="ext-kv" style="display:inline-flex;align-items:center;gap:6px;"><span class="k">股价:</span>${renderZeroGridSpark(c.price_series)} ${getPerfHtml(c)}</span>
+              <span>${getGapBadge(c)}</span>
+              <span class="ext-kv" style="color:var(--taste-ink-soft);">${c.core_problem.slice(0, 42)}${c.core_problem.length > 42 ? '…' : ''}</span>
+            </div>
+            <button class="expand-btn" type="button" onclick="toggleDrawer(${c.rank})">${isOpen ? '收起深度档案 ▲' : '展开 6 维档案 ▾'}</button>
+          </div>
+        `;
+      } else if (c.listing_group === "PRIVATE_UNICORN") {
+        extStripHtml = `
+          <div class="ext-strip">
+            <div class="ext-items">
+              <span class="ext-kv"><span class="k">一级估值/进度:</span><strong>${c.valuation}</strong></span>
+              <span class="ext-kv"><span class="k">核心问题:</span>${c.core_problem}</span>
+            </div>
+            <button class="expand-btn" type="button" onclick="toggleDrawer(${c.rank})">${isOpen ? '收起 ▲' : '多空看点 ▾'}</button>
+          </div>
+        `;
+      } else {
+        extStripHtml = `
+          <div class="ext-strip">
+            <div class="ext-items">
+              <span class="ext-kv"><span class="k">信号诊断:</span>${c.gap_analysis}</span>
+            </div>
+            <button class="expand-btn" type="button" onclick="toggleDrawer(${c.rank})">${isOpen ? '收起 ▲' : '详情 ▾'}</button>
+          </div>
+        `;
+      }
+
+      const drawerHtml = !isOpen ? "" : `
+        <div class="row-drawer">
+          <div class="drawer-grid">
+            <div class="drawer-box">
+              <div class="drawer-box-title">1. 上市状态与 2. 财报 / 应收回款质量</div>
+              <div><strong>状态：</strong>${c.listing_status} ｜ <strong>市值/估值：</strong>${c.valuation}</div>
+              <div style="margin-top:4px;"><strong>营收节奏：</strong>${c.earnings_trend}</div>
+              <div style="margin-top:4px;color:var(--taste-ink-soft);"><strong>应收与现金流：</strong>${c.receivables_cash_quality}</div>
+            </div>
+            <div class="drawer-box">
+              <div class="drawer-box-title">3. 过去几季股价走势</div>
+              ${c.price_series ? renderFullZeroGridLine(c.price_series) : '<div style="color:var(--taste-ink-soft);">未上市（无二级市场走势）</div>'}
+              <div class="q-strip">${quarterPills(c.quarterly_prices)}</div>
+              <div style="margin-top:4px;color:var(--taste-ink-soft);">${c.stock_trend_summary}</div>
+            </div>
+          </div>
+          <div class="drawer-box">
+            <div class="drawer-box-title">4. Gap 诊断与 5. 现在的核心问题</div>
+            <div><strong>${c.gap_level}：</strong>${c.gap_analysis}</div>
+            <div style="margin-top:4px;"><strong>核心问题：</strong>${c.core_problem}</div>
+          </div>
+          <div class="bull-bear">
+            <div class="bull-col"><strong style="color:var(--taste-primary);">正向观点（Bull Case）</strong><div style="margin-top:3px;">${c.bull_case}</div></div>
+            <div class="bear-col"><strong style="color:var(--taste-neg);">逆向观点（Bear Case）</strong><div style="margin-top:3px;">${c.bear_case}</div></div>
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="pdf-row ${tierCls}">
+          <div class="pdf-main">
+            <div class="pdf-left">
+              <div class="rank-badge ${c.is_public ? 'is-pub' : ''}">${c.rank}</div>
+              <div class="sector-mono" style="background:${secCol};" title="${c.sector}">${secCode}</div>
+              <div style="min-width:0;">
+                <div class="comp-title-line">
+                  <span class="comp-name">${c.company}</span>
+                  ${tagHtml}
+                  <span style="font-size:11.5px;color:var(--taste-ink-soft);">${c.sector}</span>
+                </div>
+                <div class="comp-desc">${c.description || ('所属赛道：' + c.sector)}</div>
+              </div>
+            </div>
+            <div class="pdf-right">
+              <div class="ramp-hero-pct">${c.ramp_growth_str}</div>
+              <div class="ramp-sub-pen">同比增速 · 企业渗透率 <strong>${c.ramp_penetration_str}</strong></div>
+            </div>
+          </div>
+          ${extStripHtml}
+          ${drawerHtml}
+        </div>
+      `;
+    }
+
+    function getFilteredTop100() {
+      const q = document.getElementById("pdfSearch").value.trim().toLowerCase();
+      const st = document.getElementById("pdfStatus").value;
+      const sec = document.getElementById("pdfSector").value;
+      return COMPANIES.filter(c => {
+        if (st === "PUBLIC" && !c.is_public) return false;
+        if (st === "GAP" && !(c.gap_level.includes("极端") || c.gap_level.includes("显著"))) return false;
+        if (st === "PRIVATE_UNICORN" && c.listing_group !== "PRIVATE_UNICORN") return false;
+        if (st === "PRIVATE_SME" && c.listing_group !== "PRIVATE_SME") return false;
+        if (sec !== "ALL" && c.sector !== sec) return false;
+        if (!q) return true;
+        return JSON.stringify(c).toLowerCase().includes(q);
+      });
+    }
+
+    function sliceByPdfPage(pageNum) {
+      let start = 0;
+      for (let i = 0; i < pageNum - 1; i++) start += PDF_PAGE_SIZES[i];
+      return COMPANIES.slice(start, start + PDF_PAGE_SIZES[pageNum - 1]);
+    }
+
+    function renderTop100() {
+      const q = document.getElementById("pdfSearch").value.trim();
+      const st = document.getElementById("pdfStatus").value;
+      const sec = document.getElementById("pdfSector").value;
+      const hasFilter = Boolean(q || st !== "ALL" || sec !== "ALL");
+      const area = document.getElementById("pdfContentArea");
+      const pager = document.getElementById("pdfPager");
+      const badge = document.getElementById("pdfPageBadge");
+      const methodBox = document.getElementById("methodBox");
+
+      const effectiveMode = hasFilter && pdfMode === "pdf" ? "stream" : pdfMode;
+      let items = [];
+      if (effectiveMode === "pdf") {
+        items = sliceByPdfPage(currentPdfPage);
+        badge.textContent = `0${currentPdfPage} / 09`;
+        document.getElementById("pdfHeadTitle").textContent = currentPdfPage === 1
+          ? "100 fastest-growing software companies of 2026 · 第 1 页 (#1–#7)"
+          : `100 fastest-growing software companies of 2026 · 第 ${currentPdfPage} 页 (#${items[0].rank}–#${items[items.length - 1].rank})`;
+        methodBox.classList.toggle("hidden", currentPdfPage !== 9);
+        let pHtml = `<button class="pg-btn" type="button" ${currentPdfPage === 1 ? 'disabled' : ''} onclick="goPdfPage(${currentPdfPage - 1})">‹ 上一页</button>`;
+        for (let p = 1; p <= 9; p++) {
+          pHtml += `<button class="pg-btn ${p === currentPdfPage ? 'active' : ''}" type="button" onclick="goPdfPage(${p})">0${p}</button>`;
+        }
+        pHtml += `<button class="pg-btn" type="button" ${currentPdfPage === 9 ? 'disabled' : ''} onclick="goPdfPage(${currentPdfPage + 1})">下一页 ›</button>`;
+        pager.innerHTML = pHtml;
+      } else {
+        items = getFilteredTop100();
+        badge.textContent = `筛选命中 ${items.length} / 100 家`;
+        document.getElementById("pdfHeadTitle").textContent = hasFilter
+          ? `筛选视图：共匹配 ${items.length} 家上榜企业`
+          : "全量 100 家连续视图 (#1–#100)";
+        methodBox.classList.remove("hidden");
+        pager.innerHTML = hasFilter ? `<button class="pg-btn" type="button" onclick="resetPdfFilters()">重置筛选并回到 PDF 分页</button>` : "";
+      }
+
+      if (effectiveMode === "table") {
+        area.innerHTML = `
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>排名</th>
+                  <th>公司 / 代码</th>
+                  <th>赛道</th>
+                  <th>Ramp 增速 / 渗透</th>
+                  <th>上市状态</th>
+                  <th>财报与估值摘要</th>
+                  <th>季度股价趋势</th>
+                  <th>Gap 诊断与核心问题</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items.map(c => {
+                  const qStr = c.is_public && c.quarterly_prices
+                    ? Object.entries(c.quarterly_prices).filter(([, v]) => v).map(([k, v]) => `${k}:${v.ret_pct >= 0 ? '+' : ''}${v.ret_pct}%`).join(" | ")
+                    : "未上市";
+                  return `
+                    <tr class="row-click" onclick="openModal(${c.rank})">
+                      <td><strong>#${c.rank}</strong></td>
+                      <td><strong>${c.company}</strong><div style="font-size:11px;color:var(--taste-primary);">${c.is_public ? c.symbol : c.listing_status}</div></td>
+                      <td>${c.sector}</td>
+                      <td style="white-space:nowrap;font-variant-numeric:tabular-nums;"><strong>${c.ramp_growth_str}</strong> / ${c.ramp_penetration_str}</td>
+                      <td>${c.listing_status}</td>
+                      <td style="max-width:230px;">${c.earnings_trend}</td>
+                      <td style="max-width:190px;font-variant-numeric:tabular-nums;">${qStr}</td>
+                      <td style="max-width:230px;"><strong>${c.gap_level}</strong><div style="color:var(--taste-ink-soft);margin-top:2px;">${c.core_problem}</div></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        area.innerHTML = `<div class="pdf-list">${items.map(renderPdfRowCard).join("")}</div>`;
+      }
+    }
+
+    window.toggleDrawer = function(rank) {
+      if (expandedRanks.has(rank)) expandedRanks.delete(rank);
+      else expandedRanks.add(rank);
+      renderTop100();
+    };
+
+    window.goPdfPage = function(p) {
+      currentPdfPage = Math.max(1, Math.min(9, p));
+      renderTop100();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.resetPdfFilters = function() {
+      document.getElementById("pdfSearch").value = "";
+      document.getElementById("pdfStatus").value = "ALL";
+      document.getElementById("pdfSector").value = "ALL";
+      pdfMode = "pdf";
+      updateModeBtns();
+      renderTop100();
+    };
+
+    function updateModeBtns() {
+      document.getElementById("modePdfBtn").classList.toggle("active", pdfMode === "pdf");
+      document.getElementById("modeStreamBtn").classList.toggle("active", pdfMode === "stream");
+      document.getElementById("modeTableBtn").classList.toggle("active", pdfMode === "table");
+    }
+
+    function renderPublicCards() {
+      const q = document.getElementById("pubSearch").value.trim().toLowerCase();
+      const grp = document.getElementById("pubGroup").value;
+      const list = PUBLIC_ITEMS.filter(c => {
+        if (grp === "GAP" && !(c.gap_level.includes("极端") || c.gap_level.includes("显著"))) return false;
+        if (grp === "A" && c.listing_group !== "A" && c.listing_group !== "A_MERGED") return false;
+        if (grp === "B" && c.listing_group !== "B") return false;
+        if (grp === "C" && c.listing_group !== "C") return false;
+        if (!q) return true;
+        return JSON.stringify(c).toLowerCase().includes(q);
+      });
+      document.getElementById("pubGrid").innerHTML = list.map(c => `
+        <article class="pub-card ${c.listing_group === 'C' ? 'is-parent' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--taste-surface-alt);padding-bottom:8px;">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <span class="ticker-tag">#${c.rank}</span>
+                <strong style="font-size:16px;color:var(--taste-ink);">${c.company} · ${c.symbol}</strong>
+                ${getGapBadge(c)}
+              </div>
+              <div style="font-size:11.5px;color:var(--taste-ink-soft);margin-top:3px;">${c.listing_status} ｜ 市值 ${c.market_cap}</div>
+            </div>
+            <div style="text-align:right;white-space:nowrap;">
+              <div style="font:700 16px/1.2 var(--taste-serif);color:var(--taste-ink);font-variant-numeric:tabular-nums;">${c.last_price ? c.currency + ' ' + c.last_price : '-'}</div>
+              <div style="margin-top:3px;">${getPerfHtml(c)}</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div class="drawer-box"><div class="drawer-box-title">Ramp 增速 / 渗透</div><strong>${c.ramp_growth_str} / ${c.ramp_penetration_str}</strong></div>
+            <div class="drawer-box"><div class="drawer-box-title">Q3 营收 / 利润率</div><strong>${c.rev_yoy_pct !== null ? (c.rev_yoy_pct >= 0 ? '+' : '') + c.rev_yoy_pct + '%' : '-'} / ${c.op_margin_pct !== null ? c.op_margin_pct + '%' : '-'}</strong></div>
+            <div class="drawer-box"><div class="drawer-box-title">估值水位</div><strong>${c.valuation}</strong></div>
+          </div>
+
+          <div>
+            ${renderFullZeroGridLine(c.price_series)}
+            <div class="q-strip">${quarterPills(c.quarterly_prices)}</div>
+            <div style="font-size:11.5px;color:var(--taste-ink-soft);margin-top:4px;">${c.stock_trend_summary}</div>
+          </div>
+
+          <div class="drawer-box">
+            <div class="drawer-box-title">财报节奏与应收 / 积压(RPO) / 现金流</div>
+            <div>${c.earnings_trend}</div>
+            <div style="margin-top:4px;color:var(--taste-ink-soft);"><strong>回款质量：</strong>${c.receivables_cash_quality}</div>
+          </div>
+
+          <div class="drawer-box">
+            <div class="drawer-box-title">Gap 成因与现在核心问题</div>
+            <div><strong>Gap：</strong>${c.gap_analysis}</div>
+            <div style="margin-top:4px;"><strong>问题：</strong>${c.core_problem}</div>
+          </div>
+
+          <div class="bull-bear">
+            <div class="bull-col"><strong style="color:var(--taste-primary);">正向观点（Bull）</strong><div style="margin-top:3px;">${c.bull_case}</div></div>
+            <div class="bear-col"><strong style="color:var(--taste-neg);">逆向观点（Bear）</strong><div style="margin-top:3px;">${c.bear_case}</div></div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderUnicorns() {
+      document.getElementById("uniBody").innerHTML = UNICORN_ITEMS.map(u => `
+        <tr class="row-click" onclick="openModal(${u.rank})">
+          <td><strong>#${u.rank}</strong></td>
+          <td><strong>${u.company}</strong><div style="font-size:11px;color:var(--taste-ink-soft);">${u.sector}</div></td>
+          <td style="white-space:nowrap;font-variant-numeric:tabular-nums;"><strong>${u.ramp_growth_str}</strong> / ${u.ramp_penetration_str}</td>
+          <td><strong>${u.listing_status}</strong><div style="font-size:11px;color:var(--taste-ink-soft);">${u.valuation}</div></td>
+          <td style="max-width:220px;">${u.core_problem}</td>
+          <td style="max-width:340px;">
+            <div style="color:var(--taste-primary);"><strong>+ 正向：</strong>${u.bull_case}</div>
+            <div style="color:var(--taste-neg);margin-top:3px;"><strong>- 逆向：</strong>${u.bear_case}</div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderScatter() {
+      const xk = document.getElementById("xAxisSel").value;
+      const yk = document.getElementById("yAxisSel").value;
+      const pts = PUBLIC_ITEMS.filter(c => c.rank !== 56).map(c => {
+        const gNum = parseFloat(String(c.ramp_growth_str).replace(/[^0-9.-]/g, "")) || 1;
+        const stockPerf = (c.ret_1y_pct !== null && c.ret_1y_pct !== undefined) ? c.ret_1y_pct : c.ret_since_ipo_pct;
+        return {
+          ...c,
+          log_ramp_yoy: Math.log10(Math.max(1, gNum)),
+          stock_perf: stockPerf,
+          xv: xk === "log_ramp_yoy" ? Math.log10(Math.max(1, gNum)) : c[xk],
+          yv: yk === "stock_perf" ? stockPerf : c[yk],
+        };
+      }).filter(p => p.xv !== null && p.xv !== undefined && p.yv !== null && p.yv !== undefined);
+
+      const xs = pts.map(p => p.xv), ys = pts.map(p => p.yv);
+      let minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const meanX = xs.reduce((a, b) => a + b, 0) / xs.length;
+      const meanY = ys.reduce((a, b) => a + b, 0) / ys.length;
+      const px = (maxX - minX) * 0.14 || 1, py = (maxY - minY) * 0.16 || 10;
+      minX -= px; maxX += px; minY -= py; maxY += py;
+      const W = 860, H = 390, ML = 56, MR = 28, MT = 22, MB = 38;
+      const sx = v => ML + ((v - minX) / (maxX - minX)) * (W - ML - MR);
+      const sy = v => MT + (H - MT - MB) - ((v - minY) / (maxY - minY)) * (H - MT - MB);
+
+      const mx = sx(meanX), my = sy(meanY);
+      // Zero background gridlines! Only highlight upper-right quadrant + clean axes + Ø mean dashed lines
+      let out = `<rect x="${mx}" y="${MT}" width="${(W - MR) - mx}" height="${my - MT}" fill="#e3ecf8" opacity="0.65" />`;
+      out += `<line x1="${ML}" y1="${MT}" x2="${ML}" y2="${H - MB}" stroke="#cccccc" stroke-width="1" />`;
+      out += `<line x1="${ML}" y1="${H - MB}" x2="${W - MR}" y2="${H - MB}" stroke="#cccccc" stroke-width="1" />`;
+      if (minY < 0 && maxY > 0) {
+        const y0 = sy(0);
+        out += `<line x1="${ML}" y1="${y0}" x2="${W - MR}" y2="${y0}" stroke="#999999" stroke-width="1" />`;
+      }
+      // Mean dashed lines with Georgia Ø callouts
+      out += `<line x1="${ML}" y1="${my}" x2="${W - MR}" y2="${my}" stroke="#315bb1" stroke-width="1.2" stroke-dasharray="4 3" />`;
+      out += `<line x1="${mx}" y1="${MT}" x2="${mx}" y2="${H - MB}" stroke="#47adc6" stroke-width="1.2" stroke-dasharray="4 3" />`;
+      out += `<rect x="${ML + 6}" y="${my - 19}" width="72" height="17" fill="#ffffff" stroke="#4e81b8" stroke-width="1" /><text x="${ML + 42}" y="${my - 7}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#315bb1">Ø Y: ${meanY.toFixed(1)}</text>`;
+      out += `<rect x="${mx + 6}" y="${MT + 4}" width="72" height="17" fill="#ffffff" stroke="#47adc6" stroke-width="1" /><text x="${mx + 42}" y="${MT + 16}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#24788f">Ø X: ${meanX.toFixed(2)}</text>`;
+
+      for (let i = 0; i <= 4; i++) {
+        const yv = minY + (maxY - minY) * (i / 4);
+        out += `<text x="${ML - 8}" y="${sy(yv) + 4}" text-anchor="end" font-family="Arial,sans-serif" font-size="11.5" fill="#666666">${Math.round(yv)}</text>`;
+        const xv = minX + (maxX - minX) * (i / 4);
+        out += `<text x="${sx(xv)}" y="${H - 14}" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" fill="#666666">${xv.toFixed(1)}</text>`;
+      }
+
+      pts.forEach(p => {
+        const cx = sx(p.xv), cy = sy(p.yv);
+        const col = p.gap_level.includes("极端") || p.gap_level.includes("显著")
+          ? "#c00000"
+          : (p.listing_group === "B" ? "#47adc6" : "#315bb1");
+        out += `<g style="cursor:pointer" onclick="openModal(${p.rank})"><circle cx="${cx}" cy="${cy}" r="6.5" fill="${col}" stroke="#ffffff" stroke-width="1.5" /><text x="${cx + 9}" y="${cy + 4}" font-family="Arial,sans-serif" font-size="11.5" font-weight="700" fill="#1a2332">${p.symbol}</text></g>`;
+      });
+      document.getElementById("scatterSvg").innerHTML = out;
+    }
+
+    window.openModal = function(rank) {
+      const c = COMPANIES.find(x => x.rank === rank);
+      if (!c) return;
+      document.getElementById("modalContent").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--taste-line);padding-bottom:10px;margin-bottom:12px;">
+          <div>
+            <div style="font:600 18px/1.3 var(--taste-sans);color:var(--taste-ink);">#${c.rank} ${c.company} ${c.is_public ? '· ' + c.symbol : ''}</div>
+            <div style="font-size:12px;color:var(--taste-ink-soft);margin-top:2px;">${c.listing_status} ｜ ${c.sector} ｜ Ramp ${c.ramp_growth_str} · 渗透 ${c.ramp_penetration_str}</div>
+          </div>
+          <button class="c-btn" type="button" onclick="document.getElementById('detailModal').classList.add('hidden')">关闭 ✕</button>
+        </div>
+        <div style="display:grid;gap:10px;">
+          ${c.price_series ? renderFullZeroGridLine(c.price_series) : ''}
+          ${c.quarterly_prices ? `<div class="q-strip">${quarterPills(c.quarterly_prices)}</div>` : ''}
+          <div class="drawer-box"><div class="drawer-box-title">财报与应收/现金流</div><div>${c.earnings_trend}</div><div style="margin-top:4px;color:var(--taste-ink-soft);">${c.receivables_cash_quality}</div></div>
+          <div class="drawer-box"><div class="drawer-box-title">股价趋势与 Gap</div><div>${c.stock_trend_summary}</div><div style="margin-top:4px;"><strong>${c.gap_level}：</strong>${c.gap_analysis}</div></div>
+          <div class="drawer-box"><div class="drawer-box-title">现在核心问题</div><div>${c.core_problem}</div></div>
+          <div class="bull-bear">
+            <div class="bull-col"><strong style="color:var(--taste-primary);">正向观点</strong><div style="margin-top:3px;">${c.bull_case}</div></div>
+            <div class="bear-col"><strong style="color:var(--taste-neg);">逆向观点</strong><div style="margin-top:3px;">${c.bear_case}</div></div>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.remove("hidden");
+    };
+
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") e.target.classList.add("hidden");
+    });
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["top100", "public", "unicorns", "matrix"].forEach(t => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", btn.dataset.tab !== t);
+        });
+      });
+    });
+
+    document.getElementById("modePdfBtn").addEventListener("click", () => { pdfMode = "pdf"; updateModeBtns(); renderTop100(); });
+    document.getElementById("modeStreamBtn").addEventListener("click", () => { pdfMode = "stream"; updateModeBtns(); renderTop100(); });
+    document.getElementById("modeTableBtn").addEventListener("click", () => { pdfMode = "table"; updateModeBtns(); renderTop100(); });
+
+    ["pdfSearch", "pdfStatus", "pdfSector"].forEach(id => document.getElementById(id).addEventListener("input", renderTop100));
+    ["pubSearch", "pubGroup"].forEach(id => document.getElementById(id).addEventListener("input", renderPublicCards));
+    ["xAxisSel", "yAxisSel"].forEach(id => document.getElementById(id).addEventListener("change", renderScatter));
+
+    const secSel = document.getElementById("pdfSector");
+    [...new Set(COMPANIES.map(c => c.sector))].forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s; opt.textContent = s;
+      secSel.appendChild(opt);
+    });
+
+    renderTop100();
+    renderPublicCards();
+    renderUnicorns();
+    renderScatter();
+  </script>
+</body>
+</html>
